@@ -1,128 +1,92 @@
 
-# ZJ OS
+<!-- =====================================================
+     ZJ OS | OFFICIAL PROJECT README
+     Brand: ZJ BOSS
+     ===================================================== -->
 
-### Your Space. Your Momentum.
+<h1 align="center">ZJ OS</h1>
 
-A personal productivity workspace designed to bring organisation, planning, learning, and everyday digital tools together in one place.
-
-ZJ OS combines a customisable dashboard, productivity applications, personal utilities, and AI-assisted features in a responsive web experience.
+<h3 align="center">Your Space. Your Momentum.</h3>
 
 <p align="center">
-  <strong>Build better habits. Stay organised. Make progress.</strong>
+  <strong>A Personal Productivity Workspace</strong>
 </p>
 
 <p align="center">
-  <a href="https://zjos.vercel.app/">Live Website</a>
-  ·
-  <a href="https://github.com/ZJBOSS1/ZJ">GitHub Repository</a>
+  <a href="https://zjos.vercel.app/">
+    <img src="https://img.shields.io/badge/LIVE_WEBSITE-22D3EE?style=for-the-badge&logo=vercel&logoColor=0B0F14" alt="Live Website">
+  </a>
+  <a href="https://github.com/ZJBOSS1/ZJ">
+    <img src="https://img.shields.io/badge/GITHUB-0B0F14?style=for-the-badge&logo=github&logoColor=F5F5F5" alt="GitHub Repository">
+  </a>
+  <img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-D4AF37?style=for-the-badge" alt="Development Status">
+</p>
+
+<p align="center">
+  Building. Learning. Exploring.
 </p>
 
 ---
 
 ## About ZJ OS
 
-ZJ OS is built around the idea of having one organised digital space for everyday activities.
+**ZJ OS** is a personal productivity workspace designed to bring organisation, planning, learning, and everyday digital tools together in one place.
 
-Instead of switching between multiple tools, users can access different productivity applications from a central workspace.
+It combines a customisable dashboard, productivity applications, personal utilities, and AI-assisted features in a responsive web experience.
 
-The project focuses on:
-
-- Personal organisation
-- Task and time management
-- Notes and workspace management
-- Habit tracking
-- Learning and productivity
-- Everyday digital utilities
-- AI-assisted experiences
-
----
+The goal is simple: create one organised digital environment that makes everyday work easier.
 
 ## Features
 
-### 1. Dashboard
-
-A central overview of your personal workspace.
-
-- Welcome section with date and local time
-- Task and completion statistics
-- Notes and habit statistics
+### Dashboard
+- Personalised welcome section
+- Task, completion, notes, and habit statistics
 - Quick-access application shortcuts
 - Workspace progress indicators
 - Today's progress tracking
-- Priority tasks
-- Recent notes
-- Quick notes
-- Daily inspiration
+- Priority tasks and recent notes
+- Quick notes and daily inspiration
 
-### 2. Workspace
-
-A Notion-inspired environment for organising information.
-
+### Workspace
 - Create and manage pages
-- Add content blocks
-- Search workspace pages
-- Duplicate pages
+- Add and organise content blocks
+- Search and duplicate pages
 - Autosave page titles
-- Export individual pages
-- Export all pages
 - Markdown formatting
-- Keyboard shortcuts
+- Export individual pages or the entire workspace
 
-### 3. Tasks
-
-A task management system for organising daily activities.
-
-- Create tasks
-- Set due dates
+### Tasks
+- Create tasks with due dates
 - High, Medium, and Low priorities
-- List view
-- Board view
-- Calendar view
-- Search and sorting
-- Active and completed filters
-- Task statistics
+- List, Board, and Calendar views
+- Search, sorting, and filtering
+- Completion statistics
 
-### 4. Habits
-
-A dedicated space for building consistent routines.
-
+### Habits
 - Create and manage habits
-- Habit progress insights
+- Progress insights
 - Weekly reflection
-- Habit data export
 - JSON and CSV export
 
-### 5. Notes
-
-A flexible note-taking application.
-
+### Notes
 - Create and edit notes
-- Ready-made note templates
+- Ready-made templates
 - Folders and tags
-- Search notes
-- Markdown formatting
-- Live preview
+- Markdown formatting and preview
 - Autosave
 - Favourite notes
 - Convert notes into tasks
 
-### 6. Calendar
-
-A monthly calendar for planning and reviewing activities.
-
-- Monthly navigation
-- Previous and next month
+### Calendar
+- Monthly calendar
+- Previous and next month navigation
 - Today shortcut
 - Date selection
 - Selected-day details
 
-### 7. Bookmarks
-
-Save and organise useful online resources.
-
-- Add bookmarks
-- Save titles and URLs
-- Add tags
+### Bookmarks
+- Save website links
+- Add titles and tags
 - Search saved bookmarks
 
 ---
@@ -131,46 +95,35 @@ Save and organise useful online resources.
 
 | Application | Features |
 |---|---|
-| Calculator | Standard and scientific calculations, memory functions, calculation history |
-| Weather | City search, current conditions, seven-day forecast, saved cities |
-| Clock | Analog clock, digital clock, world clock, alarms, timer, stopwatch |
+| Calculator | Standard and scientific calculations, memory, history |
+| Weather | City search, current conditions, seven-day forecast |
+| Clock | Analog and digital clock, world clock, alarms, timer, stopwatch |
 | Gallery | Image uploads, image URLs, search, sorting, lightbox |
 | Pomodoro | Focus timer, session presets, daily session tracking |
 | Converter | Length, weight, volume, temperature, data, speed, area, time |
-| Password Generator | Custom passwords, passphrases, character options, strength indicator |
+| Password Generator | Custom passwords, passphrases, strength indicator |
 | Color Picker | HEX, RGB, HSL, colour palettes, contrast checking, CSS export |
-
----
 
 ## AI Assistant
 
 ZJ OS includes an integrated AI assistant designed to support everyday questions, learning, and productivity.
 
 ### Features
-
 - Organised conversations
-- Chat folders
-- Conversation search
-- Rename conversations
-- Export conversations
+- Chat folders and conversation search
+- Rename and export conversations
 - Saved messages
 - Conversation management
-- Quick actions
-- Summarise
-- Translate
-- Explain
-- Code
+- Summarise, Translate, Explain, and Code actions
 - Slash commands
 - Voice input
 - Voice playback
 - Adjustable playback speed
-- Stop generation
+- Stop-generation control
 
 ### Application Context
 
-The Assistant includes options for connecting information from selected ZJ OS applications.
-
-Available context choices include:
+The Assistant includes options for connecting information from selected ZJ OS applications:
 
 - Off
 - All ZJ OS apps
@@ -182,14 +135,11 @@ Selected application information may be used to provide more relevant responses.
 
 ---
 
-## Interface and User Experience
+## Interface and Experience
 
 ZJ OS is designed with a responsive interface for different screen sizes.
 
-### Interface Features
-
-- Dark mode
-- Light mode
+- Dark and light themes
 - Customisable colour palette
 - Sidebar navigation
 - Mobile bottom navigation
@@ -206,7 +156,6 @@ ZJ OS is designed with a responsive interface for different screen sizes.
 ## Technology Stack
 
 ### Frontend
-
 - HTML5
 - CSS3
 - Vanilla JavaScript
@@ -216,7 +165,6 @@ ZJ OS is designed with a responsive interface for different screen sizes.
 - JetBrains Mono
 
 ### Application Technologies
-
 - Python
 - Flask
 - Progressive Web App (PWA)
@@ -271,7 +219,7 @@ cd ZJ
 
 Open the project files in your preferred code editor.
 
-For local web development, use a local development server rather than relying on direct file access when testing browser features such as service workers.
+For local web development, use a local development server when testing browser features such as service workers.
 
 ---
 
@@ -280,7 +228,7 @@ For local web development, use a local development server rather than relying on
 | Shortcut | Action |
 |---|---|
 | `Ctrl + K` | Open command palette |
-| `Enter` | Create a new workspace block |
+| `Enter` | Create a workspace block |
 | `Backspace` | Delete an empty workspace block |
 | `Ctrl + B` | Bold text in workspace |
 | `Ctrl + I` | Italic text in workspace |
@@ -303,28 +251,90 @@ Review the application's data handling before storing sensitive information.
 
 ---
 
-## Development
+## ZJ OS Colour Identity
 
-ZJ OS is an evolving project focused on creating a cohesive personal productivity environment.
+The visual direction uses a balanced premium palette built around dark foundations, refined metallic tones, and selected accent colours.
 
-Future development aims to improve:
+| Colour | Hex | Role |
+|---|---|---|
+| Midnight Graphite | `#0B0F14` | Primary background |
+| Deep Navy | `#121922` | Secondary background |
+| Electric Cyan | `#22D3EE` | Signature accent |
+| Premium Gold | `#D4AF37` | Premium highlight |
+| Metallic Silver | `#C0C0C0` | Metallic accent |
+| Royal Blue | `#4169E1` | Supporting accent |
+| Ice Blue | `#A5F3FC` | Light accent |
+| Teal | `#008C95` | Supporting accent |
+| Platinum | `#E5E4E2` | Neutral highlight |
+| Ice White | `#F5F5F5` | Light text |
 
-- Application functionality
-- User experience
-- Responsive design
-- Productivity workflows
-- Workspace organisation
-- Accessibility
-- Overall performance
+### Colour Palette
+
+<p>
+  <img src="https://img.shields.io/badge/Graphite-0B0F14?style=flat-square&labelColor=0B0F14" alt="Graphite">
+  <img src="https://img.shields.io/badge/Cyan-22D3EE?style=flat-square&labelColor=22D3EE" alt="Cyan">
+  <img src="https://img.shields.io/badge/Gold-D4AF37?style=flat-square&labelColor=D4AF37" alt="Gold">
+  <img src="https://img.shields.io/badge/Silver-C0C0C0?style=flat-square&labelColor=C0C0C0" alt="Silver">
+  <img src="https://img.shields.io/badge/Royal_Blue-4169E1?style=flat-square&labelColor=4169E1" alt="Royal Blue">
+  <img src="https://img.shields.io/badge/Ice_Blue-A5F3FC?style=flat-square&labelColor=A5F3FC" alt="Ice Blue">
+  <img src="https://img.shields.io/badge/Teal-008C95?style=flat-square&labelColor=008C95" alt="Teal">
+  <img src="https://img.shields.io/badge/Platinum-E5E4E2?style=flat-square&labelColor=E5E4E2" alt="Platinum">
+</p>
+
+---
+
+## About the Developer
+
+<p align="center">
+  <strong>ZJ BOSS</strong>
+</p>
+
+I'm a technology enthusiast interested in software development, artificial intelligence, and creating useful digital experiences.
+
+I enjoy exploring new technologies, learning programming, and turning ideas into practical projects.
+
+### Currently Learning
+
+<p>
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=0B0F14" alt="JavaScript">
+  <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=0B0F14" alt="C">
+</p>
+
+### Interests
+- Software development
+- Artificial intelligence
+- Web technologies
+- UI and UX design
+- Productivity systems
+- Creative technology projects
+
+### Find Me on GitHub
+
+<p>
+  <a href="https://github.com/ZJBOSS1">
+    <img src="https://img.shields.io/badge/GitHub-ZJBOSS1-0B0F14?style=for-the-badge&logo=github&logoColor=22D3EE" alt="ZJ BOSS GitHub">
+  </a>
+</p>
+
+**Building. Learning. Exploring.**
+
+---
+
+## Development Status
+
+ZJ OS is an evolving personal productivity project.
+
+Development continues with a focus on improving functionality, usability, responsive design, accessibility, and overall performance.
 
 ---
 
 ## Project Links
 
-| Resource | Link |
-|---|---|
-| Live Website | https://zjos.vercel.app/ |
-| GitHub Repository | https://github.com/ZJBOSS1/ZJ |
+- **Live Website:** https://zjos.vercel.app/
+- **GitHub Repository:** https://github.com/ZJBOSS1/ZJ
+- **Developer Profile:** https://github.com/ZJBOSS1
 
 ---
 
@@ -333,5 +343,7 @@ Future development aims to improve:
   <br>
   Your Space. Your Momentum.
   <br><br>
-  © 2026 ZJ OS. All Rights Reserved.
+  <sub>Designed and developed by ZJ BOSS.</sub>
+  <br>
+  <sub>© 2026 ZJ OS. All Rights Reserved.</sub>
 </p>
