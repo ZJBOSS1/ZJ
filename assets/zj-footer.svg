@@ -1,0 +1,15 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="150" viewBox="0 0 1200 150">
+  <defs>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#4169E1"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="150" rx="18" fill="#0B0F14"/>
+  <rect x="80" y="25" width="1040" height="2" fill="url(#line)"/>
+  <text x="600" y="76" text-anchor="middle" fill="#F5F5F5" font-size="27" font-weight="bold" font-family="Arial, sans-serif">ZJ OS</text>
+  <text x="600" y="105" text-anchor="middle" fill="#22D3EE" font-size="16" font-family="Arial, sans-serif">BUILDING. LEARNING. EXPLORING.</text>
+  <text x="600" y="130" text-anchor="middle" fill="#C0C0C0" font-size="12" font-family="Arial, sans-serif">DESIGNED AND DEVELOPED BY ZJ BOSS</text>
+</svg>
