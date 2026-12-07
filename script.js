@@ -4077,25 +4077,79 @@ setTimeout(() => {
           toast('City saved.', 'success');
         }
 
+        async function zjWeatherReverseGeocode(latitude, longitude) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 7000);
+          try {
+            const url = new URL('https://api.bigdatacloud.net/data/reverse-geocode-client');
+            url.search = new URLSearchParams({ latitude: String(latitude), longitude: String(longitude), localityLanguage: 'en' }).toString();
+            const res = await fetch(url.toString(), { signal: controller.signal });
+            if (!res.ok) throw new Error('Reverse geocoding failed');
+            const data = await res.json();
+            const name = data.city || data.locality || data.principalSubdivision || data.countryName || 'Your location';
+            return {
+              latitude, longitude, name,
+              country_code: String(data.countryCode || '').toUpperCase(),
+              country: String(data.countryName || ''),
+              admin1: String(data.principalSubdivision || ''),
+              timezone: String(data.timezone || ''), feature_code: 'PPL', population: 0,
+            };
+          } catch (_) {
+            // Use a second public reverse-geocoder if the first provider is unavailable.
+            const fallbackController = new AbortController();
+            const fallbackTimer = setTimeout(() => fallbackController.abort(), 7000);
+            try {
+              const url = new URL('https://nominatim.openstreetmap.org/reverse');
+              url.search = new URLSearchParams({ lat: String(latitude), lon: String(longitude), format: 'jsonv2', zoom: '10', 'accept-language': 'en' }).toString();
+              const res = await fetch(url.toString(), { signal: fallbackController.signal, headers: { Accept: 'application/json' } });
+              if (!res.ok) throw new Error('Reverse geocoding failed');
+              const data = await res.json();
+              const address = data.address || {};
+              const name = address.city || address.town || address.village || address.municipality || address.suburb || 'Your location';
+              return {
+                latitude, longitude, name,
+                country_code: String(address.country_code || '').toUpperCase(),
+                country: String(address.country || ''),
+                admin1: String(address.state || ''),
+                timezone: '', feature_code: 'PPL', population: 0,
+              };
+            } catch (_) {
+              return { latitude, longitude, name: 'Your location', country_code: '', country: '', admin1: '', timezone: '', feature_code: 'PPL', population: 0 };
+            } finally {
+              clearTimeout(fallbackTimer);
+            }
+          } finally {
+            clearTimeout(timer);
+          }
+        }
+
         function autoLocate() {
-          if (!navigator.geolocation) { toast('Geolocation not supported', 'error'); return; }
-          toast('Locating…', 'info');
+          if (!navigator.geolocation) { toast('Location is not supported by this browser.', 'error'); return; }
+          toast('Finding your area…', 'info');
           navigator.geolocation.getCurrentPosition(
-            (pos) => {
-              const latitude = pos.coords.latitude;
-              const longitude = pos.coords.longitude;
-              const place = { latitude, longitude, name: 'Your location', country_code: '', country: '', admin1: '', timezone: '' };
+            async (pos) => {
+              const latitude = Number(pos.coords.latitude);
+              const longitude = Number(pos.coords.longitude);
+              const place = await zjWeatherReverseGeocode(latitude, longitude);
+              const label = zjWeatherFormatPlace(place) || 'Your location';
               const widgetInput = document.getElementById('weather-widget-input');
               const fullInput = document.getElementById('weather-full-input');
-              const coordStr = latitude + ', ' + longitude;
-              if (widgetInput) widgetInput.value = coordStr;
-              if (fullInput) fullInput.value = coordStr;
+              if (widgetInput) widgetInput.value = label;
+              if (fullInput) fullInput.value = label;
+              // Keep the precise coordinates in the selected place, not in the search bar.
               fetchWeather('widget', place);
               fetchWeather('full', place);
-              toast('Located', 'success');
+              toast(label === 'Your location' ? 'Located, but the area name was unavailable.' : 'Located near ' + label, 'success');
             },
-            () => toast('Location denied', 'error'),
-            { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+            (error) => {
+              const message = error?.code === 1
+                ? 'Location permission was denied. Allow location access and try again.'
+                : error?.code === 3
+                  ? 'Location request timed out. Try again near a window or check device location services.'
+                  : 'Unable to determine your location. Check location services and try again.';
+              toast(message, 'error');
+            },
+            { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
           );
         }
 
