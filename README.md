@@ -1,64 +1,60 @@
-
 <!-- ======================================================
      ZJ OS | OFFICIAL PROJECT README
      Created by ZJ BOSS
-     ====================================================== -->
+     ====================================================== --><div align="center"><img src="assets/zj-header.svg" width="100%" alt="ZJ OS Official Premium Header" />ZJ OS
 
-<p align="center">
-  <img src="assets/zj-header.svg" width="100%" alt="ZJ OS Premium Header">
-</p>
+YOUR SPACE. YOUR MOMENTUM.
 
-<p align="center">
-  <strong>Your Space. Your Momentum.</strong>
-</p>
+A personal productivity workspace designed to bring your digital life together.
 
-<p align="center">
+<p>
   <a href="https://zjos.vercel.app/">
-    <img src="https://img.shields.io/badge/VISIT_WEBSITE-22D3EE?style=for-the-badge&logo=vercel&logoColor=0B0F14" alt="Visit Website">
+    <img src="https://img.shields.io/badge/EXPLORE_ZJ_OS-22D3EE?style=for-the-badge&logo=vercel&logoColor=0B0F14" alt="Explore ZJ OS" />
   </a>
   <a href="https://github.com/ZJBOSS1/ZJ">
-    <img src="https://img.shields.io/badge/GITHUB_REPOSITORY-0B0F14?style=for-the-badge&logo=github&logoColor=F5F5F5" alt="GitHub Repository">
+    <img src="https://img.shields.io/badge/SOURCE_CODE-181717?style=for-the-badge&logo=github&logoColor=white" alt="Source Code" />
   </a>
-  <img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-D4AF37?style=for-the-badge" alt="Development Status">
-</p>
+  <img src="https://img.shields.io/badge/STATUS-IN_DEVELOPMENT-D4AF37?style=for-the-badge" alt="Development Status" />
+</p>Building. Learning. Exploring.
 
-<p align="center">
-  <em>Building. Learning. Exploring.</em>
-</p>
+</div>---
 
----
+◆ 01. About ZJ OS
 
-## 🔷 About ZJ OS
+ZJ OS is a personal productivity workspace that brings organisation, planning, learning, and everyday digital tools together in one environment.
 
-**ZJ OS** is a personal productivity workspace designed to bring organisation, planning, learning, and everyday digital tools together in one place.
+Designed around a central dashboard and a collection of connected applications, ZJ OS aims to make everyday digital activities more organised, accessible, and productive.
 
-It combines a customisable dashboard, productivity applications, personal utilities, and AI-assisted features in a responsive web experience.
+◈ The Vision
 
-The goal is simple: create one organised digital environment that makes everyday work easier.
+One workspace. Multiple possibilities. A more organised digital life.
 
-### What ZJ OS focuses on
+ZJ OS focuses on:
 
 - Personal productivity and organisation
 - Task and time management
 - Notes and workspace management
 - Habit tracking
-- Learning and productivity tools
+- Learning and personal development
 - Everyday digital utilities
 - AI-assisted experiences
+- Customisable digital environments
 
 ---
 
-## 🟡 Features
+✦ 02. Applications & Features
 
-### 01. Dashboard
+ZJ OS brings together productivity applications within a unified workspace.
 
-A central overview of your personal workspace.
+◈ 01. Dashboard
+
+Your central overview of everyday activities.
 
 - Personalised welcome section
 - Live date and local time
 - Task and completion statistics
 - Notes and habit statistics
-- Quick-access application shortcuts
+- Application shortcuts
 - Workspace progress indicators
 - Today's progress tracking
 - Priority tasks
@@ -66,12 +62,12 @@ A central overview of your personal workspace.
 - Quick notes
 - Daily inspiration
 
-### 02. Workspace
+◈ 02. Workspace
 
 A Notion-inspired environment for organising information.
 
 - Create and manage pages
-- Add and organise content blocks
+- Organise content using blocks
 - Search workspace pages
 - Duplicate pages
 - Autosave page titles
@@ -80,9 +76,9 @@ A Notion-inspired environment for organising information.
 - Export the entire workspace
 - Keyboard shortcuts
 
-### 03. Tasks
+◈ 03. Tasks
 
-A task management system for organising daily activities.
+Organise responsibilities and track progress.
 
 - Create tasks with due dates
 - High, Medium, and Low priorities
@@ -93,9 +89,9 @@ A task management system for organising daily activities.
 - Active and completed filters
 - Task completion statistics
 
-### 04. Habits
+◈ 04. Habits
 
-A dedicated space for building consistent routines.
+Build routines and monitor consistency.
 
 - Create and manage habits
 - Habit progress insights
@@ -103,9 +99,9 @@ A dedicated space for building consistent routines.
 - Habit data export
 - JSON and CSV export
 
-### 05. Notes
+◈ 05. Notes
 
-A flexible note-taking application.
+A flexible environment for capturing and managing information.
 
 - Create and edit notes
 - Ready-made templates
@@ -117,9 +113,9 @@ A flexible note-taking application.
 - Favourite notes
 - Convert notes into tasks
 
-### 06. Calendar
+◈ 06. Calendar
 
-A monthly calendar for planning and reviewing activities.
+Plan and review activities through a monthly calendar.
 
 - Monthly navigation
 - Previous and next month
@@ -127,37 +123,36 @@ A monthly calendar for planning and reviewing activities.
 - Date selection
 - Selected-day details
 
-### 07. Bookmarks
+◈ 07. Bookmarks
 
-Save and organise useful online resources.
+Keep useful online resources organised.
 
 - Add bookmarks
 - Save titles and URLs
-- Organise with tags
+- Organise using tags
 - Search saved bookmarks
 
 ---
 
-## 🔹 Productivity Applications
+▣ 03. Productivity Utilities
 
-| Application | Capabilities |
-|---|---|
-| Calculator | Standard and scientific calculations, memory functions, history |
-| Weather | City search, current conditions, seven-day forecast, saved cities |
-| Clock | Analog and digital clock, world clock, alarms, timer, stopwatch |
-| Gallery | Image uploads, image URLs, search, sorting, lightbox |
-| Pomodoro | Focus timer, session presets, daily session tracking |
-| Converter | Length, weight, volume, temperature, data, speed, area, time |
-| Password Generator | Custom passwords, passphrases, character options, strength indicator |
-| Color Picker | HEX, RGB, HSL, colour palettes, contrast checking, CSS export |
+Application| Key Capabilities
+🧮 Calculator| Standard and scientific calculations, memory functions, history
+🌤️ Weather| City search, current conditions, seven-day forecast, saved cities
+🕒 Clock| Analog and digital clock, world clock, alarms, timer, stopwatch
+🖼️ Gallery| Image uploads, image URLs, search, sorting, lightbox
+⏱️ Pomodoro| Focus timer, session presets, daily session tracking
+🔄 Converter| Length, weight, volume, temperature, data, speed, area, time
+🔑 Password Generator| Custom passwords, passphrases, character options, strength indicator
+🎨 Color Picker| HEX, RGB, HSL, colour palettes, contrast checking, CSS export
 
 ---
 
-## 🤖 AI Assistant
+✧ 04. AI Assistant
 
 ZJ OS includes an integrated AI assistant designed to support everyday questions, learning, and productivity.
 
-### Assistant Features
+◈ Assistant Capabilities
 
 - Organised conversations
 - Chat folders
@@ -166,19 +161,19 @@ ZJ OS includes an integrated AI assistant designed to support everyday questions
 - Export conversations
 - Saved messages
 - Conversation management
-- Summarise
-- Translate
-- Explain
-- Code
+- Summarisation
+- Translation
+- Explanations
+- Coding assistance
 - Slash commands
 - Voice input
 - Voice playback
 - Adjustable playback speed
 - Stop-generation control
 
-### Application Context
+◈ Application Context
 
-The Assistant includes options for connecting information from selected ZJ OS applications.
+The Assistant provides options for connecting information from selected ZJ OS applications.
 
 Available context choices:
 
@@ -188,19 +183,21 @@ Available context choices:
 - Notes and workspace
 - Weather and dashboard
 
-Selected application information may be used to provide more relevant responses.
+Selected application information may be used to provide more relevant responses, subject to application privacy controls.
 
 ---
 
-## ⚙️ Interface and User Experience
+◫ 05. Interface & Experience
 
-ZJ OS is designed with a responsive interface for different screen sizes.
+ZJ OS is designed to deliver a consistent experience across desktop, tablet, and mobile devices.
 
-### Interface Features
+◈ Visual Experience
 
 - Dark mode
 - Light mode
 - Customisable colour palette
+- Responsive interface
+- Consistent application styling
 - Sidebar navigation
 - Mobile bottom navigation
 - Mobile application menu
@@ -209,35 +206,42 @@ ZJ OS is designed with a responsive interface for different screen sizes.
 - Toast notifications
 - Image lightbox
 - Network-status indicator
-- Installable web application support
+
+◈ Progressive Web App
+
+- Web App Manifest
+- Service Worker
+- Installable application support
+
+◈ Device Experience
+
+- Desktop and laptop
+- Tablet
+- Mobile
 
 ---
 
-## 💻 Technology Stack
+⚙ 06. Technology Stack
 
-### Frontend Technologies
+◈ Frontend Technologies
 
-<p>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=0B0F14" alt="JavaScript">
-</p>
+<p align="left">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=0B0F14" alt="JavaScript" />
+</p>◈ Backend & Application Technologies
 
-### Backend and Application Technologies
-
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Flask-0B0F14?style=for-the-badge&logo=flask&logoColor=white" alt="Flask">
-</p>
-
-### Additional Technologies
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Flask-181717?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
+</p>◈ Additional Technologies
 
 - Vanilla JavaScript
 - CSS Custom Properties
 - Lucide Icons
 - Inter Typography
 - JetBrains Mono
-- Progressive Web App (PWA)
+- Progressive Web App
 - Web App Manifest
 - Service Worker
 - Browser Storage
@@ -245,9 +249,8 @@ ZJ OS is designed with a responsive interface for different screen sizes.
 
 ---
 
-## 📁 Project Structure
+▤ 07. Project Structure
 
-```text
 ZJ/
 │
 ├── assets/
@@ -272,48 +275,61 @@ ZJ/
 │
 ├── README.md
 └── .gitignore
-```
 
 ---
 
-## 🚀 Getting Started
+⇧ 08. Getting Started
 
-### 1. Clone the Repository
+◈ Prerequisites
 
-```bash
+- Git
+- A modern web browser
+- A code editor
+- Python, if required by the backend
+
+◈ Step 01. Clone the Repository
+
 git clone https://github.com/ZJBOSS1/ZJ.git
-```
 
-### 2. Open the Project Folder
+◈ Step 02. Navigate to the Project
 
-```bash
 cd ZJ
-```
 
-### 3. Explore the Project
+◈ Step 03. Open the Project
 
-Open the project files in your preferred code editor.
+Open the project directory in your preferred code editor.
 
-For local web development, use a local development server when testing browser features such as service workers.
+◈ Step 04. Run Locally
 
----
+Use a local development server for frontend testing.
 
-## ⌨️ Keyboard Shortcuts
+If the Flask backend is required, install its dependencies:
 
-| Shortcut | Action |
-|---|---|
-| `Ctrl + K` | Open command palette |
-| `Enter` | Create a workspace block |
-| `Backspace` | Delete an empty workspace block |
-| `Ctrl + B` | Bold text in workspace |
-| `Ctrl + I` | Italic text in workspace |
-| `/` | Open Assistant slash commands |
+pip install -r requirements.txt
+
+Start the backend using the application's configured Flask entry point.
+
+«Note: The exact startup command depends on the current backend configuration.»
 
 ---
 
-## 🔐 Privacy and Security
+⌨ 09. Keyboard Shortcuts
 
-ZJ OS includes features intended to support safer application use.
+Shortcut| Action
+"Ctrl + K"| Open command palette
+"Enter"| Create a workspace block
+"Backspace"| Delete an empty workspace block
+"Ctrl + B"| Bold text in workspace
+"Ctrl + I"| Italic text in workspace
+"/"| Open Assistant slash commands
+
+---
+
+◉ 10. Privacy & Security
+
+Privacy and responsible data handling are important considerations in ZJ OS.
+
+◈ Security Features
 
 - Request validation
 - Rate limiting
@@ -322,124 +338,108 @@ ZJ OS includes features intended to support safer application use.
 - Application context controls
 - User-controlled data management options
 
-Review the application's data handling before storing sensitive information.
+◈ Privacy Principle
+
+Private information should remain isolated from AI features and other applications unless explicitly authorised.
+
+Review the actual implementation before storing sensitive information. These features should not be interpreted as a guarantee of complete security.
 
 ---
 
-## 🎨 ZJ OS Colour Identity
+◈ 11. Visual Identity
 
-The visual identity of ZJ OS follows a balanced premium design direction.
+ZJ OS follows a premium visual direction built around dark surfaces, refined metallic tones, and distinctive accent colours.
 
-It combines dark foundations, refined metallic tones, and carefully selected accent colours.
+◈ Primary Colour Palette
 
-### Primary Colours
+Colour| Hex Code| Purpose
+Midnight Graphite| "#0B0F14"| Primary background
+Deep Navy| "#121922"| Secondary background
+Electric Cyan| "#22D3EE"| Signature accent
+Premium Gold| "#D4AF37"| Premium highlights
+Metallic Silver| "#C0C0C0"| Metallic accent
 
-| Colour | Hex Code | Purpose |
-|---|---|---|
-| Midnight Graphite | `#0B0F14` | Primary background |
-| Deep Navy | `#121922` | Secondary background |
-| Electric Cyan | `#22D3EE` | Signature accent |
-| Premium Gold | `#D4AF37` | Premium highlights |
-| Metallic Silver | `#C0C0C0` | Metallic accent |
+◈ Supporting Colour Palette
 
-### Supporting Colours
+Colour| Hex Code| Purpose
+Royal Blue| "#4169E1"| Supporting accent
+Ice Blue| "#A5F3FC"| Light accent
+Teal| "#008C95"| Supporting accent
+Platinum| "#E5E4E2"| Neutral highlight
+Ice White| "#F5F5F5"| Light text
 
-| Colour | Hex Code | Purpose |
-|---|---|---|
-| Royal Blue | `#4169E1` | Supporting accent |
-| Ice Blue | `#A5F3FC` | Light accent |
-| Teal | `#008C95` | Supporting accent |
-| Platinum | `#E5E4E2` | Neutral highlight |
-| Ice White | `#F5F5F5` | Light text |
+◈ Signature Colours
 
-### Colour Palette
+<div align="center"><img src="https://img.shields.io/badge/MIDNIGHT_GRAPHITE-0B0F14?style=for-the-badge&labelColor=0B0F14" alt="Midnight Graphite" />
+<img src="https://img.shields.io/badge/ELECTRIC_CYAN-22D3EE?style=for-the-badge&labelColor=22D3EE" alt="Electric Cyan" />
+<img src="https://img.shields.io/badge/PREMIUM_GOLD-D4AF37?style=for-the-badge&labelColor=D4AF37" alt="Premium Gold" />
+<img src="https://img.shields.io/badge/METALLIC_SILVER-C0C0C0?style=for-the-badge&labelColor=C0C0C0" alt="Metallic Silver" /><img src="https://img.shields.io/badge/ROYAL_BLUE-4169E1?style=for-the-badge&labelColor=4169E1" alt="Royal Blue" />
+<img src="https://img.shields.io/badge/ICE_BLUE-A5F3FC?style=for-the-badge&labelColor=A5F3FC" alt="Ice Blue" />
+<img src="https://img.shields.io/badge/TEAL-008C95?style=for-the-badge&labelColor=008C95" alt="Teal" />
+<img src="https://img.shields.io/badge/PLATINUM-E5E4E2?style=for-the-badge&labelColor=E5E4E2" alt="Platinum" /></div>---
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Graphite-0B0F14?style=for-the-badge&labelColor=0B0F14" alt="Graphite">
-  <img src="https://img.shields.io/badge/Cyan-22D3EE?style=for-the-badge&labelColor=22D3EE" alt="Electric Cyan">
-  <img src="https://img.shields.io/badge/Gold-D4AF37?style=for-the-badge&labelColor=D4AF37" alt="Premium Gold">
-  <img src="https://img.shields.io/badge/Silver-C0C0C0?style=for-the-badge&labelColor=C0C0C0" alt="Metallic Silver">
-</p>
+♔ 12. About the Developer
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Royal_Blue-4169E1?style=for-the-badge&labelColor=4169E1" alt="Royal Blue">
-  <img src="https://img.shields.io/badge/Ice_Blue-A5F3FC?style=for-the-badge&labelColor=A5F3FC" alt="Ice Blue">
-  <img src="https://img.shields.io/badge/Teal-008C95?style=for-the-badge&labelColor=008C95" alt="Teal">
-  <img src="https://img.shields.io/badge/Platinum-E5E4E2?style=for-the-badge&labelColor=E5E4E2" alt="Platinum">
-</p>
+<div align="center">ZJ BOSS
 
----
+Technology Enthusiast · Learner · Builder
 
-## 👑 About the Developer
+</div>I'm passionate about exploring technology, learning software development, and creating useful digital experiences.
 
-<p align="center">
-  <strong>ZJ BOSS</strong>
-</p>
+◈ Currently Learning
 
-I'm a technology enthusiast interested in software development, artificial intelligence, and creating useful digital experiences.
+<p align="left">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=0B0F14" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=0B0F14" alt="C" />
+</p>◈ Interests
 
-I enjoy exploring new technologies, learning programming, and turning ideas into practical projects.
+- Software Development
+- Artificial Intelligence
+- Web Technologies
+- UI/UX Design
+- Productivity Systems
+- Creative Technology Projects
 
-### Currently Learning
+◈ GitHub Profile
 
-<p>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=0B0F14" alt="JavaScript">
-  <img src="https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=0B0F14" alt="C">
-</p>
+<a href="https://github.com/ZJBOSS1">
+  <img src="https://img.shields.io/badge/GITHUB-ZJBOSS1-181717?style=for-the-badge&logo=github&logoColor=22D3EE" alt="ZJBOSS1 GitHub Profile" />
+</a>---
 
-### Interests
-
-- Software development
-- Artificial intelligence
-- Web technologies
-- UI and UX design
-- Productivity systems
-- Creative technology projects
-
-### GitHub Profile
-
-<p>
-  <a href="https://github.com/ZJBOSS1">
-    <img src="https://img.shields.io/badge/GitHub-ZJBOSS1-0B0F14?style=for-the-badge&logo=github&logoColor=22D3EE" alt="ZJ BOSS GitHub Profile">
-  </a>
-</p>
-
-**Building. Learning. Exploring.**
-
----
-
-## 🌟 Development Status
+◷ 13. Development Status
 
 ZJ OS is an evolving personal productivity project.
 
-Development continues with a focus on improving:
+Ongoing development focuses on:
 
-- Application functionality
-- User experience
-- Responsive design
-- Productivity workflows
-- Workspace organisation
-- Accessibility
-- Overall performance
-
----
-
-## 🔗 Project Links
-
-| Resource | Link |
-|---|---|
-| Live Website | [zjos.vercel.app](https://zjos.vercel.app/) |
-| GitHub Repository | [ZJBOSS1/ZJ](https://github.com/ZJBOSS1/ZJ) |
-| Developer Profile | [ZJBOSS1](https://github.com/ZJBOSS1) |
+- Completing application functionality
+- Improving the user experience
+- Refining responsive layouts
+- Strengthening productivity workflows
+- Improving workspace organisation
+- Accessibility and usability
+- Performance optimisation
+- AI integration
+- Privacy and security improvements
 
 ---
 
-<p align="center">
-  <img src="assets/zj-footer.svg" width="100%" alt="ZJ BOSS Premium Footer">
-</p>
+↗ 14. Project Links
 
-<p align="center">
-  <sub>© 2026 ZJ OS. All Rights Reserved.</sub>
-</p>
+<div align="center"><a href="https://zjos.vercel.app/">
+  <img src="https://img.shields.io/badge/OFFICIAL_WEBSITE-22D3EE?style=for-the-badge&logo=vercel&logoColor=0B0F14" alt="Official Website" />
+</a><a href="https://github.com/ZJBOSS1/ZJ">
+  <img src="https://img.shields.io/badge/PROJECT_REPOSITORY-181717?style=for-the-badge&logo=github&logoColor=white" alt="Project Repository" />
+</a><a href="https://github.com/ZJBOSS1">
+  <img src="https://img.shields.io/badge/DEVELOPER_PROFILE-0B0F14?style=for-the-badge&logo=github&logoColor=22D3EE" alt="Developer Profile" />
+</a></div>---
+
+<div align="center"><img src="assets/zj-footer.svg" width="100%" alt="ZJ OS Official Premium Footer" />YOUR SPACE. YOUR MOMENTUM.
+
+BUILDING. LEARNING. EXPLORING.
+
+<sub>© 2026 ZJ OS. Created by ZJ BOSS.</sub>
+
+</div>
