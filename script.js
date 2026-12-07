@@ -361,9 +361,67 @@
     dashboard.addEventListener('click', handleItem);
     dashboard.addEventListener('keydown', handleItem);
   }
+  function installDashboardTileGlow() {
+    if (document.getElementById('zj-dashboard-tile-glow')) return;
+    const style = document.createElement('style');
+    style.id = 'zj-dashboard-tile-glow';
+    style.textContent = `
+      .zj-quick-tile {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        transition: transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease, filter .25s ease;
+      }
+      .zj-quick-tile::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border-radius: inherit;
+        background: radial-gradient(circle at 50% 18%, rgba(var(--rgb-primary), .22), transparent 62%);
+        opacity: 0;
+        transition: opacity .25s ease;
+        z-index: -1;
+      }
+      .zj-quick-tile:hover,
+      .zj-quick-tile:focus-visible,
+      .zj-quick-tile:active {
+        border-color: var(--color-primary) !important;
+        box-shadow: 0 10px 25px rgba(var(--rgb-secondary), .2), 0 0 24px rgba(var(--rgb-primary), .34), inset 0 0 18px rgba(var(--rgb-primary), .08) !important;
+        filter: brightness(1.08);
+      }
+      .zj-quick-tile:hover::after,
+      .zj-quick-tile:focus-visible::after,
+      .zj-quick-tile:active::after { opacity: 1; }
+      .zj-quick-tile:hover .zj-quick-icon,
+      .zj-quick-tile:focus-visible .zj-quick-icon,
+      .zj-quick-tile:active .zj-quick-icon {
+        box-shadow: 0 0 24px rgba(var(--rgb-primary), .38) !important;
+      }
+      .zj-stat-track {
+        position: relative;
+        border: 1px solid rgba(var(--rgb-primary), .16);
+        box-shadow: inset 0 0 8px rgba(var(--rgb-primary), .12), 0 0 10px rgba(var(--rgb-primary), .08);
+      }
+      .zj-stat-track span {
+        min-width: 2px;
+        box-shadow: 0 0 7px var(--stat-glow), 0 0 15px var(--stat-glow) !important;
+        filter: saturate(1.2) brightness(1.12);
+      }
+      .zj-stat-card:hover .zj-stat-track,
+      .zj-stat-card:focus-within .zj-stat-track {
+        border-color: rgba(var(--rgb-primary), .3);
+        box-shadow: inset 0 0 10px rgba(var(--rgb-primary), .16), 0 0 15px rgba(var(--rgb-primary), .14);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .zj-quick-tile { transition: none !important; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
   function refresh() { clock(); updateDailyQuote(false); appData(); }
-  document.addEventListener('DOMContentLoaded', () => { bindDashboardNavigation(); refresh(); }, { once: true });
-  if (document.readyState !== 'loading') bindDashboardNavigation();
+  document.addEventListener('DOMContentLoaded', () => { installDashboardTileGlow(); bindDashboardNavigation(); refresh(); }, { once: true });
+  if (document.readyState !== 'loading') { installDashboardTileGlow(); bindDashboardNavigation(); }
   window.addEventListener('load', refresh);
   window.addEventListener('zj:tab-change', (e)=>{ if(e.detail?.tab==='dashboard') refresh(); });
   document.addEventListener('click', (e)=>{ if(e.target.closest('.nav-item,[data-tab],.zj-quick-tile')) setTimeout(appData,80); });
