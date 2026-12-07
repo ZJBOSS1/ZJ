@@ -272,6 +272,9 @@
         const empty = document.createElement('div'); empty.className='zj-rail-empty'; empty.textContent='No pending tasks. Add a task to see it here.'; upcoming.appendChild(empty);
       } else pending.forEach(task => {
         const row = document.createElement('div'); row.className='zj-upcoming-item';
+        row.dataset.dashboardGo = 'todo';
+        row.setAttribute('role', 'button'); row.setAttribute('tabindex', '0');
+        row.setAttribute('aria-label', 'Open tasks');
         const dot = document.createElement('i'); dot.className='zj-task-dot ' + (task.priority==='high'?'high':task.priority==='low'?'low':'');
         const copy = document.createElement('div'); copy.className='zj-upcoming-copy';
         const title = document.createElement('b'); title.textContent=task.text || 'Untitled task';
@@ -289,6 +292,10 @@
         const empty = document.createElement('div'); empty.className='zj-rail-empty'; empty.textContent='No notes yet. Capture your first idea above.'; recent.appendChild(empty);
       } else latest.forEach(note => {
         const row=document.createElement('div');row.className='zj-recent-item';
+        row.dataset.dashboardGo = 'notes';
+        if (note.id != null) row.dataset.noteId = String(note.id);
+        row.setAttribute('role', 'button'); row.setAttribute('tabindex', '0');
+        row.setAttribute('aria-label', 'Open note ' + (note.title || 'Untitled note'));
         const icon=document.createElement('span');icon.className='zj-recent-icon';icon.innerHTML='<i data-lucide="file-text"></i>';
         const copy=document.createElement('div');copy.className='zj-recent-copy';
         const title=document.createElement('b');title.textContent=note.title||'Untitled note';
@@ -313,8 +320,50 @@
     if (field) field.value = '';
     appData();
   };
+  function bindDashboardNavigation() {
+    const dashboard = $('tab-dashboard');
+    if (!dashboard || dashboard.dataset.navigationBound === '1') return;
+    dashboard.dataset.navigationBound = '1';
+    const activate = (el) => {
+      const tab = el?.dataset.dashboardTab;
+      if (!tab) return;
+      window.switchTab?.(tab);
+    };
+    const bindCard = (el, tab) => {
+      if (!el || el.dataset.dashboardBound === '1') return;
+      el.dataset.dashboardBound = '1'; el.dataset.dashboardTab = tab;
+      el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', 'Open ' + ({todo:'Tasks',notes:'Notes',habits:'Habits',pomodoro:'Focus'}[tab] || tab));
+      el.addEventListener('click', () => activate(el));
+      el.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(el); }
+      });
+    };
+    const statTabs = ['todo', 'todo', 'notes', 'habits'];
+    dashboard.querySelectorAll('.zj-stat-card').forEach((el, index) => bindCard(el, statTabs[index] || 'dashboard'));
+    const ringTabs = ['todo', 'habits', 'notes', 'pomodoro'];
+    dashboard.querySelectorAll('.zj-ring-wrap').forEach((el, index) => bindCard(el, ringTabs[index] || 'dashboard'));
+    const openDashboardItem = (el) => {
+      const tab = el?.dataset.dashboardGo;
+      if (!tab) return;
+      window.switchTab?.(tab);
+      if (tab === 'notes' && el.dataset.noteId && typeof window.editNote === 'function') {
+        setTimeout(() => window.editNote(el.dataset.noteId), 120);
+      }
+    };
+    const handleItem = (event) => {
+      const el = event.target.closest?.('[data-dashboard-go]');
+      if (!el || !dashboard.contains(el)) return;
+      if (event.type === 'keydown' && event.key !== 'Enter' && event.key !== ' ') return;
+      if (event.type === 'keydown') event.preventDefault();
+      openDashboardItem(el);
+    };
+    dashboard.addEventListener('click', handleItem);
+    dashboard.addEventListener('keydown', handleItem);
+  }
   function refresh() { clock(); updateDailyQuote(false); appData(); }
-  document.addEventListener('DOMContentLoaded', refresh);
+  document.addEventListener('DOMContentLoaded', () => { bindDashboardNavigation(); refresh(); }, { once: true });
+  if (document.readyState !== 'loading') bindDashboardNavigation();
   window.addEventListener('load', refresh);
   window.addEventListener('zj:tab-change', (e)=>{ if(e.detail?.tab==='dashboard') refresh(); });
   document.addEventListener('click', (e)=>{ if(e.target.closest('.nav-item,[data-tab],.zj-quick-tile')) setTimeout(appData,80); });
@@ -6143,15 +6192,42 @@ setTimeout(() => {
           if (picked===null) return;
           input.value=picked; autoResizeChat(input); input.focus(); zjSlashInput(input);
         }
+        let zjSpeechRun = 0;
+        function zjSpeechChunks(text, maxLength = 1800) {
+          const chunks = [];
+          let remaining = String(text || '').trim();
+          while (remaining.length > maxLength) {
+            let cut = remaining.lastIndexOf('. ', maxLength);
+            if (cut < Math.floor(maxLength * 0.55)) cut = remaining.lastIndexOf(' ', maxLength);
+            if (cut < 1) cut = maxLength;
+            chunks.push(remaining.slice(0, cut + (remaining[cut] === '.' ? 1 : 0)).trim());
+            remaining = remaining.slice(cut + 1).trim();
+          }
+          if (remaining) chunks.push(remaining);
+          return chunks;
+        }
         function zjSpeakMessage(chatId,index) {
           const chat=App.chats.find(x=>x.id===chatId), msg=chat?.messages?.[index];
           if(!msg || !('speechSynthesis' in window)) return toast('Voice playback is not supported by this browser.','error');
-          if(window.speechSynthesis.speaking) { window.speechSynthesis.cancel(); return; }
-          const text=String(msg.content||'').replace(/```[\s\S]*?```/g,' code block omitted ').replace(/`([^`]+)`/g,'$1').replace(/https?:\/\/\S+/g,' link omitted ').replace(/[#>*_~-]/g,' ').slice(0,12000);
-          const utterance=new SpeechSynthesisUtterance(text);
-          const speed=Number(document.getElementById('zj-voice-speed')?.value||1);
-          utterance.rate=speed; utterance.lang=document.documentElement.lang||navigator.language||'en-US';
-          window.speechSynthesis.speak(utterance);
+          const synth = window.speechSynthesis;
+          const text=String(msg.content||'').replace(/```[\s\S]*?```/g,' code block omitted ').replace(/`([^`]+)`/g,'$1').replace(/https?:\/\/\S+/g,' link omitted ').replace(/[#>*_~-]/g,' ').slice(0,12000).trim();
+          if (!text) return toast('There is no readable text in this response.','info');
+          const run = ++zjSpeechRun;
+          try { synth.cancel(); } catch (_) {}
+          const chunks = zjSpeechChunks(text);
+          const speed = Math.max(0.5, Math.min(2, Number(document.getElementById('zj-voice-speed')?.value || 1)));
+          const lang = document.documentElement.lang || navigator.language || 'en-US';
+          const speakNext = (position) => {
+            if (run !== zjSpeechRun || position >= chunks.length) return;
+            const utterance = new SpeechSynthesisUtterance(chunks[position]);
+            utterance.rate = speed; utterance.lang = lang;
+            const voices = synth.getVoices ? synth.getVoices() : [];
+            utterance.voice = voices.find((voice) => voice.lang === lang) || voices.find((voice) => voice.lang?.toLowerCase().startsWith(lang.toLowerCase().split('-')[0])) || null;
+            utterance.onend = () => { if (run === zjSpeechRun) speakNext(position + 1); };
+            utterance.onerror = () => { if (run === zjSpeechRun) toast('Voice playback could not start.','error'); };
+            try { synth.resume(); synth.speak(utterance); } catch (_) { toast('Voice playback could not start.','error'); }
+          };
+          requestAnimationFrame(() => speakNext(0));
         }
         function zjPrepareMessageAction(chatId,index,action) {
           const chat=App.chats.find(x=>x.id===chatId), msg=chat?.messages?.[index]; if(!msg) return;
@@ -6206,7 +6282,15 @@ setTimeout(() => {
 
         // Ensure chat context is opt-in on every page load, including restored DOM state.
         document.addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('chat-context-mode');if(c)c.value='off';},{once:true});
-        document.addEventListener('visibilitychange',()=>{if(document.hidden && window.speechSynthesis?.speaking) window.speechSynthesis.pause();});
+        document.addEventListener('visibilitychange',()=>{
+          const synth = window.speechSynthesis;
+          if (!synth) return;
+          if (document.hidden && (synth.speaking || synth.pending)) synth.pause();
+          else if (!document.hidden && (synth.speaking || synth.paused)) synth.resume();
+        });
+        window.speechSynthesis?.addEventListener?.('voiceschanged', () => {
+          window.speechSynthesis.getVoices();
+        });
 
         function zjExposeGlobalHandlers() {
           // CRITICAL FIX: expose the module-scoped state and utility functions on window.
