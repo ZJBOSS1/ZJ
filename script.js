@@ -168,12 +168,21 @@
     fill.style.setProperty('display', 'block', 'important');
     fill.style.setProperty('height', '100%', 'important');
     fill.style.setProperty('width', width + '%', 'important');
-    fill.style.setProperty('background', 'linear-gradient(90deg, var(--stat-color), var(--stat-end))', 'important');
-    fill.style.setProperty('box-shadow', '0 0 8px ' + glow + ', 0 0 18px ' + glow, 'important');
-    fill.style.setProperty('filter', 'brightness(1.25) saturate(1.3)', 'important');
+    fill.style.setProperty('min-width', width > 0 ? '2px' : '0', 'important');
     if (track) {
-      track.style.setProperty('border', '1px solid ' + glow, 'important');
-      track.style.setProperty('box-shadow', 'inset 0 0 8px ' + glow + ', 0 0 12px ' + glow, 'important');
+      if (width > 0) {
+        fill.style.setProperty('background', 'linear-gradient(90deg, var(--stat-color), var(--stat-end))', 'important');
+        fill.style.setProperty('box-shadow', '0 0 8px ' + glow + ', 0 0 18px ' + glow, 'important');
+        fill.style.setProperty('filter', 'brightness(1.25) saturate(1.3)', 'important');
+        track.style.setProperty('border', '1px solid ' + glow, 'important');
+        track.style.setProperty('box-shadow', 'inset 0 0 8px ' + glow + ', 0 0 12px ' + glow, 'important');
+      } else {
+        fill.style.removeProperty('background');
+        fill.style.removeProperty('box-shadow');
+        fill.style.removeProperty('filter');
+        track.style.removeProperty('border');
+        track.style.removeProperty('box-shadow');
+      }
     }
   };
   const dailyQuotes = [
@@ -263,8 +272,8 @@
     setText('zj-stat-habits-foot', habits.length ? 'Habits in your tracker' : 'Start building a routine');
     setStatWidth('zj-stat-tasks-bar', todos.length ? 100 : 0);
     setStatWidth('zj-stat-done-bar', pct);
-    setStatWidth('zj-stat-notes-bar', Math.min(100, notes.length * 10));
-    setStatWidth('zj-stat-habits-bar', Math.min(100, habits.length * 12));
+    setStatWidth('zj-stat-notes-bar', Math.min(100, notes.length));
+    setStatWidth('zj-stat-habits-bar', habits.length ? 100 : 0);
     setText('zj-ring-tasks', pct + '%');
     setText('zj-ring-habits', habits.length);
     setText('zj-ring-notes', notes.length);
@@ -425,11 +434,11 @@
         max-height: 8px;
         margin-right: auto;
         box-sizing: border-box;
-        border: 1px solid rgba(var(--rgb-primary), .16);
-        box-shadow: inset 0 0 8px rgba(var(--rgb-primary), .12), 0 0 10px rgba(var(--rgb-primary), .08);
+        border: 1px solid rgba(var(--rgb-surface), .35);
+        box-shadow: none;
       }
       .zj-stat-track span {
-        min-width: 2px;
+        min-width: 0;
         width: 0;
         height: 100% !important;
         max-height: 100%;
@@ -440,8 +449,8 @@
       }
       .zj-stat-card:hover .zj-stat-track,
       .zj-stat-card:focus-within .zj-stat-track {
-        border-color: rgba(var(--rgb-primary), .3);
-        box-shadow: inset 0 0 10px rgba(var(--rgb-primary), .16), 0 0 15px rgba(var(--rgb-primary), .14);
+        border-color: rgba(var(--rgb-surface), .35);
+        box-shadow: none;
       }
       @media (prefers-reduced-motion: reduce) {
         .zj-quick-tile { transition: none !important; }
