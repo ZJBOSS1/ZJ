@@ -4018,6 +4018,8 @@ setTimeout(() => {
           const input = document.getElementById(target === 'widget' ? 'weather-widget-input' : 'weather-full-input');
           if (!input) return;
           const query = (input.value || '').trim() || ZJ_WEATHER_DEFAULT_CITY;
+          const isInitialDefaultLoad = !selectedPlace && !zjWeatherPlaceSelections[target]
+            && query.toLocaleLowerCase() === ZJ_WEATHER_DEFAULT_CITY.toLocaleLowerCase();
           const gen = ++zjWeatherGenerations[target];
           zjWeatherSetSkeleton(target, true);
           zjWeatherClearCityResults(target);
@@ -4030,7 +4032,7 @@ setTimeout(() => {
                 const choices = await zjWeatherGeocode(query, target);
                 if (gen !== zjWeatherGenerations[target]) return;
                 if (choices.length === 0) { zjWeatherShowNotFound(target, query); return; }
-                if (choices.length > 1) {
+                if (choices.length > 1 && !isInitialDefaultLoad) {
                   zjWeatherPendingChoices[target] = choices;
                   zjWeatherPresentChoices(target, choices, query);
                   return;
@@ -4058,7 +4060,7 @@ setTimeout(() => {
           if (!place) return;
           zjWeatherPlaceSelections[target] = place;
           const input = document.getElementById(target === 'widget' ? 'weather-widget-input' : 'weather-full-input');
-          if (input) input.value = place.latitude + ', ' + place.longitude;
+          if (input) input.value = zjWeatherFormatPlace(place) || place.name || 'Selected location';
           fetchWeather(target, place);
         }
 
@@ -4123,8 +4125,48 @@ setTimeout(() => {
           }
         }
 
+        function zjWeatherSetLocationHelp(message) {
+          const input = document.getElementById('weather-full-input');
+          const search = input?.closest('.weather-search');
+          if (!search) return;
+          let box = document.getElementById('zj-weather-location-help');
+          if (!box) {
+            box = document.createElement('div');
+            box.id = 'zj-weather-location-help';
+            box.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px auto 12px;padding:10px 12px;border:1px solid rgba(245,158,11,.45);border-radius:10px;background:rgba(245,158,11,.08);color:var(--color-text-secondary);font-size:11px;line-height:1.45;';
+            const text = document.createElement('span');
+            text.id = 'zj-weather-location-help-text';
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'btn btn-secondary btn-sm';
+            button.textContent = 'Try again';
+            button.addEventListener('click', autoLocate);
+            box.append(text, button);
+            search.insertAdjacentElement('afterend', box);
+          }
+          const text = document.getElementById('zj-weather-location-help-text');
+          if (text) text.textContent = message || 'Allow location access in your browser to use My Location.';
+          box.hidden = false;
+        }
+
+        function zjWeatherClearLocationHelp() {
+          const box = document.getElementById('zj-weather-location-help');
+          if (box) box.hidden = true;
+        }
+
         function autoLocate() {
-          if (!navigator.geolocation) { toast('Location is not supported by this browser.', 'error'); return; }
+          if (!window.isSecureContext) {
+            const message = 'Location access requires HTTPS or localhost. Open the secure website, then press My Location again.';
+            zjWeatherSetLocationHelp(message);
+            toast(message, 'error');
+            return;
+          }
+          if (!navigator.geolocation) {
+            const message = 'This browser does not provide location access. Try a modern browser or search for your city.';
+            zjWeatherSetLocationHelp(message);
+            toast(message, 'error');
+            return;
+          }
           toast('Finding your area…', 'info');
           navigator.geolocation.getCurrentPosition(
             async (pos) => {
@@ -4136,6 +4178,7 @@ setTimeout(() => {
               const fullInput = document.getElementById('weather-full-input');
               if (widgetInput) widgetInput.value = label;
               if (fullInput) fullInput.value = label;
+              zjWeatherClearLocationHelp();
               // Keep the precise coordinates in the selected place, not in the search bar.
               fetchWeather('widget', place);
               fetchWeather('full', place);
@@ -4147,6 +4190,7 @@ setTimeout(() => {
                 : error?.code === 3
                   ? 'Location request timed out. Try again near a window or check device location services.'
                   : 'Unable to determine your location. Check location services and try again.';
+              zjWeatherSetLocationHelp(message + ' If no browser prompt appears, open the site permissions and set Location to Allow.');
               toast(message, 'error');
             },
             { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
