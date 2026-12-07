@@ -1870,30 +1870,6 @@ dialog#zjc-a-dialog form { display: flex; flex-direction: column; min-height: 0;
 .zj-wrecent:hover { border-color: var(--color-primary); }
 .weather-city-results .weather-city-option, .weather-city-result { min-height: 52px; }
 
-/* Weather location permission/fallback notice. The panel is created by script.js
-   when browser geolocation is unavailable, denied, or needs HTTPS guidance. */
-#zj-weather-location-help {
-  width: min(100%, 400px);
-  box-sizing: border-box;
-  align-items: center;
-  isolation: isolate;
-}
-#zj-weather-location-help[hidden] { display: none !important; }
-#zj-weather-location-help-text {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-#zj-weather-location-help .btn {
-  flex: 0 0 auto;
-  min-height: 36px;
-  white-space: nowrap;
-}
-@media (max-width: 520px) {
-  #zj-weather-location-help { align-items: stretch; flex-direction: column; }
-  #zj-weather-location-help .btn { width: 100%; }
-}
-
 /* ---------- 16. Tasks: toolbar + board ---------------------------------- */
 .zjt-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 150px auto; gap: 10px; margin-bottom: 12px; align-items: center; }
 .zjt-views > button { min-height: 44px; }
@@ -2280,182 +2256,6 @@ input[type="range"] { height: 8px; border-radius: 8px; }
 .zj-upgrade-panel input:focus,.zj-upgrade-panel button:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
 @media(max-width:650px){.zj-upgrade-grid{grid-template-columns:1fr}.zj-heatmap{gap:2px}.zj-heat{height:7px}}
 
-/* ===== Final scoped compatibility layer =====
-   Resolves the legacy cascade without changing application markup or behavior. */
-#tab-weather,
-#tab-weather * { min-width: 0; }
-
-#tab-weather .card { overflow: visible; }
-#tab-weather .card-header { align-items: center; }
-#tab-weather .card-header > div:last-child {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-#tab-weather .card-header .btn,
-#tab-weather .weather-search-btn {
-  min-height: 40px;
-  white-space: nowrap;
-}
-
-#tab-weather .weather-search {
-  width: min(100%, 400px);
-  max-width: 400px;
-  min-width: 0;
-  align-items: stretch;
-  margin-left: auto;
-  margin-right: auto;
-}
-#tab-weather .weather-input {
-  min-width: 0;
-  width: 100%;
-  height: 40px;
-  line-height: 1.35;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#tab-weather .weather-input:focus {
-  outline: 2px solid var(--color-primary) !important;
-  outline-offset: 1px;
-  animation: none !important;
-}
-#tab-weather .weather-search-btn {
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
-}
-
-#tab-weather .weather-city-results {
-  width: min(100%, 400px);
-  max-width: 400px;
-  margin: 0 auto 12px;
-  background: var(--color-surface);
-  border-color: var(--color-border);
-  box-shadow: var(--shadow-md);
-}
-#tab-weather .weather-city-option {
-  min-width: 0;
-  min-height: 54px;
-  color: var(--color-text-primary);
-  background: transparent;
-  text-align: left;
-}
-#tab-weather .weather-city-option > span {
-  display: block;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-#tab-weather .weather-city-option strong {
-  display: block;
-  color: var(--color-text-primary);
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-#tab-weather .weather-city-option small {
-  color: var(--color-text-secondary);
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-#tab-weather .weather-city-option > svg,
-#tab-weather .weather-city-option > i {
-  flex: 0 0 18px;
-  color: var(--color-primary);
-}
-#tab-weather .weather-city-option:hover,
-#tab-weather .weather-city-option:focus-visible {
-  color: var(--color-text-primary);
-  background: rgba(var(--rgb-primary), .10);
-}
-#tab-weather .weather-city-option:focus-visible {
-  outline: 2px solid var(--color-primary) !important;
-  outline-offset: -2px;
-  animation: none !important;
-}
-
-#tab-weather .weather-saved-cities {
-  width: min(100%, 900px);
-  margin: 0 auto 12px;
-  align-items: center;
-}
-#tab-weather .city-chip {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  color: var(--color-text-secondary);
-  border-color: var(--color-border);
-  background: rgba(var(--rgb-surface), .28);
-}
-
-#tab-weather .zj-weather-grid {
-  width: 100%;
-  align-items: start;
-}
-#tab-weather .weather-main,
-#tab-weather .weather-stats,
-#tab-weather #forecast-list,
-#tab-weather .weather-tools { min-width: 0; }
-#tab-weather #forecast-list > * {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-#zj-weather-location-help {
-  display: flex !important;
-  width: min(100%, 400px);
-  max-width: 400px;
-  box-sizing: border-box;
-  align-items: center;
-  gap: 10px;
-  margin: 8px auto 12px;
-  padding: 10px 12px;
-  border: 1px solid rgba(var(--rgb-warning), .48);
-  border-radius: 10px;
-  background: rgba(var(--rgb-warning), .10);
-  color: var(--color-text-secondary);
-  line-height: 1.45;
-  isolation: isolate;
-}
-#zj-weather-location-help[hidden] { display: none !important; }
-#zj-weather-location-help-text {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-#zj-weather-location-help .btn {
-  flex: 0 0 auto;
-  min-height: 36px;
-  white-space: nowrap;
-}
-
-#zj-aqi-card {
-  width: 100%;
-  box-sizing: border-box;
-  overflow: visible;
-}
-#zj-aqi-card[hidden] { display: none !important; }
-#zj-aqi-status,
-#zj-aqi-desc { overflow-wrap: anywhere; }
-
-/* Keep dynamic panels and result lists consistent with the native hidden API. */
-[hidden] { display: none !important; }
-.weather-city-results[hidden],
-.zj-wrecents[hidden] { display: none !important; }
-
-@media (max-width: 1023.98px) {
-  #tab-weather .card-header > div:last-child { justify-content: flex-start; }
-  #tab-weather .zj-weather-grid { grid-template-columns: 1fr !important; gap: 16px !important; }
-  #tab-weather .weather-search { width: 100%; max-width: 100%; }
-  #tab-weather .weather-input { height: 48px; min-height: 48px; font-size: 16px; }
-  #tab-weather .weather-search-btn { width: 48px; height: 48px; flex-basis: 48px; }
-}
-@media (max-width: 520px) {
-  #tab-weather .card-header > div:last-child { width: 100%; }
-  #tab-weather .card-header > div:last-child .btn { flex: 1 1 140px; }
-  #zj-weather-location-help { align-items: stretch; flex-direction: column; }
-  #zj-weather-location-help .btn { width: 100%; }
-}
-
 
 /* ZJ AI A-J upgrade */
 .chat-composer-main{position:relative;flex:1;min-width:0}
@@ -2480,115 +2280,44 @@ input[type="range"] { height: 8px; border-radius: 8px; }
 .zj-saved-item{display:flex;flex-direction:column;gap:5px;width:100%;padding:12px;margin:6px 0;text-align:left;border:1px solid var(--border-soft);border-radius:10px;background:transparent;color:var(--text-primary);cursor:pointer}
 .zj-saved-item span{font-size:12px;color:var(--text-secondary);line-height:1.5}
 
-
-/* ===== Final chatbot overlap fix =====
-   Keep the conversation as the primary surface. The history drawer and
-   mobile scrim are layered only while #chat-layout.history-open is active. */
-#tab-chatbot .chat-layout {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  min-height: 0;
-  isolation: isolate;
+/* Chat history may still open, but never place a dark scrim over the conversation. */
+#tab-chatbot .chat-mobile-overlay,
+#tab-chatbot .chat-layout.history-open .chat-mobile-overlay {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  background: transparent !important;
 }
 
-#tab-chatbot .chat-main {
-  position: relative;
-  z-index: 1;
+/* Fix for Chat Assistant Layout */
+#tab-chatbot.active {
   display: flex;
-  flex: 1 1 auto;
   flex-direction: column;
-  min-width: 0;
+  height: 100%;
   min-height: 0;
+  width: 100%;
+}
+
+#tab-chatbot .chat-layout {
+  height: 100% !important;
+  min-height: 0;
+  flex: 1 1 auto;
+  margin: 0;
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
+#tab-chatbot .chat-sidebar,
+#tab-chatbot .chat-main {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
 #tab-chatbot .chat-messages {
-  position: relative;
-  z-index: 1;
   flex: 1 1 auto;
-  min-width: 0;
-  min-height: 0;
-  overflow-x: hidden;
   overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-#tab-chatbot .chat-input-area {
-  position: relative;
-  z-index: 3;
-  flex: 0 0 auto;
-  min-width: 0;
-  background: var(--color-surface, var(--bg-card));
-}
-
-#tab-chatbot .chat-composer-main {
-  position: relative;
-  z-index: 4;
-  min-width: 0;
-}
-
-#tab-chatbot .chat-mobile-overlay {
-  display: none !important;
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-}
-
-#tab-chatbot .chat-sidebar {
-  position: relative;
-  z-index: 2;
   min-height: 0;
-}
-
-#tab-chatbot .zj-slash-menu {
-  z-index: 6;
-  max-width: 100%;
-  max-height: min(260px, 35vh);
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-@media (max-width: 1023.98px) {
-  #tab-chatbot .chat-layout {
-    flex-direction: column;
-  }
-
-  #tab-chatbot .chat-main {
-    width: 100%;
-    flex: 1 1 auto;
-  }
-
-  #tab-chatbot .chat-sidebar {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 7;
-    min-height: 0;
-    transform: translateX(-102%);
-    transition: transform .22s ease;
-  }
-
-  #tab-chatbot .chat-layout.history-open .chat-sidebar {
-    transform: translateX(0);
-  }
-
-  #tab-chatbot .chat-mobile-overlay {
-    display: block !important;
-    z-index: 6;
-    background: rgba(var(--rgb-background), .6);
-    pointer-events: auto;
-  }
-
-  #tab-chatbot .chat-layout:not(.history-open) .chat-mobile-overlay {
-    display: none !important;
-    pointer-events: none;
-  }
-
-  #tab-chatbot .chat-layout.history-open .chat-mobile-overlay {
-    display: block !important;
-  }
 }
