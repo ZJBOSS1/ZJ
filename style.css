@@ -2479,3 +2479,116 @@ input[type="range"] { height: 8px; border-radius: 8px; }
 .zj-saved-dialog::backdrop{background:#020611aa;backdrop-filter:blur(4px)}
 .zj-saved-item{display:flex;flex-direction:column;gap:5px;width:100%;padding:12px;margin:6px 0;text-align:left;border:1px solid var(--border-soft);border-radius:10px;background:transparent;color:var(--text-primary);cursor:pointer}
 .zj-saved-item span{font-size:12px;color:var(--text-secondary);line-height:1.5}
+
+
+/* ===== Final chatbot overlap fix =====
+   Keep the conversation as the primary surface. The history drawer and
+   mobile scrim are layered only while #chat-layout.history-open is active. */
+#tab-chatbot .chat-layout {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  isolation: isolate;
+}
+
+#tab-chatbot .chat-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#tab-chatbot .chat-messages {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#tab-chatbot .chat-input-area {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 auto;
+  min-width: 0;
+  background: var(--color-surface, var(--bg-card));
+}
+
+#tab-chatbot .chat-composer-main {
+  position: relative;
+  z-index: 4;
+  min-width: 0;
+}
+
+#tab-chatbot .chat-mobile-overlay {
+  display: none !important;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#tab-chatbot .chat-sidebar {
+  position: relative;
+  z-index: 2;
+  min-height: 0;
+}
+
+#tab-chatbot .zj-slash-menu {
+  z-index: 6;
+  max-width: 100%;
+  max-height: min(260px, 35vh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 1023.98px) {
+  #tab-chatbot .chat-layout {
+    flex-direction: column;
+  }
+
+  #tab-chatbot .chat-main {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  #tab-chatbot .chat-sidebar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 7;
+    min-height: 0;
+    transform: translateX(-102%);
+    transition: transform .22s ease;
+  }
+
+  #tab-chatbot .chat-layout.history-open .chat-sidebar {
+    transform: translateX(0);
+  }
+
+  #tab-chatbot .chat-mobile-overlay {
+    display: block !important;
+    z-index: 6;
+    background: rgba(var(--rgb-background), .6);
+    pointer-events: auto;
+  }
+
+  #tab-chatbot .chat-layout:not(.history-open) .chat-mobile-overlay {
+    display: none !important;
+    pointer-events: none;
+  }
+
+  #tab-chatbot .chat-layout.history-open .chat-mobile-overlay {
+    display: block !important;
+  }
+}
