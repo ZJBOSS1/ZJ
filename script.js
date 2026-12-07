@@ -274,6 +274,19 @@
     setStatWidth('zj-stat-done-bar', pct);
     setStatWidth('zj-stat-notes-bar', notes.length ? Math.min(100, notes.length * 5 + 5) : 0);
     setStatWidth('zj-stat-habits-bar', habits.length ? 100 : 0);
+    const habitFill = $('zj-stat-habits-bar');
+    const habitTrack = habitFill?.closest('.zj-stat-track');
+    if (habitFill && habitTrack && habits.length > 0) {
+      const habitGlow = 'rgba(20, 184, 166, .65)';
+      habitFill.style.setProperty('display', 'block', 'important');
+      habitFill.style.setProperty('visibility', 'visible', 'important');
+      habitFill.style.setProperty('opacity', '1', 'important');
+      habitFill.style.setProperty('width', '100%', 'important');
+      habitFill.style.setProperty('background', 'linear-gradient(90deg, #0d9488, #2dd4bf)', 'important');
+      habitFill.style.setProperty('box-shadow', '0 0 8px ' + habitGlow + ', 0 0 18px ' + habitGlow, 'important');
+      habitTrack.style.setProperty('border-color', habitGlow, 'important');
+      habitTrack.style.setProperty('box-shadow', 'inset 0 0 8px ' + habitGlow + ', 0 0 12px ' + habitGlow, 'important');
+    }
     setText('zj-ring-tasks', pct + '%');
     setText('zj-ring-habits', habits.length);
     setText('zj-ring-notes', notes.length);
@@ -480,6 +493,7 @@
   if (document.readyState !== 'loading') { installDashboardTileGlow(); bindDashboardNavigation(); }
   window.addEventListener('load', refresh);
   window.addEventListener('zj:tab-change', (e)=>{ if(e.detail?.tab==='dashboard') refresh(); });
+  window.addEventListener('zj:sync', (e)=>{ if(e.detail?.key === 'habits') appData(); });
   document.addEventListener('click', (e)=>{ if(e.target.closest('.nav-item,[data-tab],.zj-quick-tile')) setTimeout(appData,80); });
   setInterval(refresh, 15000);
   clock();
