@@ -636,7 +636,28 @@ function initVault(){
   $('zj-vault-list').innerHTML=vaultItems.length?vaultItems.map((x,i)=>`<div class="zj-vault-row"><div style="min-width:0"><div style="font-size:12px;font-weight:700;color:var(--color-text-primary)">${safe(x.site)}</div><div class="zj-upgrade-muted">${safe(x.user)}</div></div><div class="zj-upgrade-actions"><button class="zj-upgrade-btn" data-vault-copy="${i}">Copy</button><button class="zj-upgrade-btn" data-vault-del="${i}">Delete</button></div></div>`).join(''):'<div class="zj-upgrade-muted" style="margin-top:10px">No saved credentials yet.</div>';
  }
  $('zj-vault-save').onclick=async()=>{const site=$('zj-vault-site').value.trim(),user=$('zj-vault-user').value.trim(),pass=$('zj-vault-pass').value;if(!site||!pass)return notify('Website and password are required.');vaultItems.push({site,user,pass,note:$('zj-vault-note').value});await persistVault();['site','user','pass','note'].forEach(k=>$('zj-vault-'+k).value='');renderVault();};
- $('zj-vault-list').onclick=async e=>{const c=e.target.closest('[data-vault-copy]'),d=e.target.closest('[data-vault-del]');if(c){try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(vaultItems[+c.dataset.vaultCopy].pass);notify('Password copied.');}catch(_){notify('Clipboard permission was blocked.');}}if(d){vaultItems.splice(+d.dataset.vaultDel,1);await persistVault();renderVault();}};
+ $('zj-vault-list').onclick=async e=>{
+  const c=e.target.closest('[data-vault-copy]'),d=e.target.closest('[data-vault-del]');
+  if(c){
+   const value=vaultItems[+c.dataset.vaultCopy]?.pass;
+   try{
+    let copied=false;
+    if(window.isSecureContext&&navigator.clipboard?.writeText){
+     try{await navigator.clipboard.writeText(value);copied=true;}catch(_){/* use legacy fallback below */}
+    }
+    if(!copied){
+     const area=document.createElement('textarea');
+     area.value=String(value??''); area.setAttribute('readonly','');
+     area.style.cssText='position:fixed;left:-9999px;top:0;opacity:0;';
+     document.body.appendChild(area); area.focus(); area.select(); area.setSelectionRange(0,area.value.length);
+     copied=document.execCommand('copy'); area.remove();
+    }
+    if(!copied)throw new Error('Clipboard unavailable');
+    notify('Password copied.');
+   }catch(_){notify('Clipboard permission was blocked. Select and copy the password manually if needed.');}
+  }
+  if(d){vaultItems.splice(+d.dataset.vaultDel,1);await persistVault();renderVault();}
+ };
  $('zj-vault-lock-btn').onclick=()=>{vaultKey=null;vaultItems=[];$('zj-vault-content').hidden=true;$('zj-vault-lock').hidden=false;$('zj-vault-master').value='';$('zj-vault-state').textContent='Locked';};
 }
 
@@ -722,8 +743,8 @@ setTimeout(() => {
           recentColors: ZJStorage.get('recentColors', []),
           activeChat:   ZJStorage.get('activeChat', null),
           activePage:   ZJStorage.get('activePage', null),
-          theme:        'gold',
-          mode:         'dark',
+          theme:        ZJStorage.get('theme', 'gold'),
+          mode:         ZJStorage.get('mode', 'dark'),
           sound:        ZJStorage.get('sound', true),
           tempUnit:     ZJStorage.get('tempUnit', 'C'),
           clock24h:     ZJStorage.get('clock24h', true),
