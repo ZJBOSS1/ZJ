@@ -419,9 +419,11 @@
       .zj-stat-track {
         position: relative;
         width: 100%;
+        max-width: 150px;
         height: 8px !important;
         min-height: 8px;
         max-height: 8px;
+        margin-right: auto;
         box-sizing: border-box;
         border: 1px solid rgba(var(--rgb-primary), .16);
         box-shadow: inset 0 0 8px rgba(var(--rgb-primary), .12), 0 0 10px rgba(var(--rgb-primary), .08);
@@ -431,6 +433,7 @@
         width: 0;
         height: 100% !important;
         max-height: 100%;
+        max-width: 100%;
         box-sizing: border-box;
         box-shadow: 0 0 7px var(--stat-glow), 0 0 15px var(--stat-glow) !important;
         filter: saturate(1.2) brightness(1.12);
