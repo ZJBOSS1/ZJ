@@ -459,7 +459,7 @@ function initVault(){
   $('zj-vault-list').innerHTML=vaultItems.length?vaultItems.map((x,i)=>`<div class="zj-vault-row"><div style="min-width:0"><div style="font-size:12px;font-weight:700;color:var(--color-text-primary)">${safe(x.site)}</div><div class="zj-upgrade-muted">${safe(x.user)}</div></div><div class="zj-upgrade-actions"><button class="zj-upgrade-btn" data-vault-copy="${i}">Copy</button><button class="zj-upgrade-btn" data-vault-del="${i}">Delete</button></div></div>`).join(''):'<div class="zj-upgrade-muted" style="margin-top:10px">No saved credentials yet.</div>';
  }
  $('zj-vault-save').onclick=async()=>{const site=$('zj-vault-site').value.trim(),user=$('zj-vault-user').value.trim(),pass=$('zj-vault-pass').value;if(!site||!pass)return notify('Website and password are required.');vaultItems.push({site,user,pass,note:$('zj-vault-note').value});await persistVault();['site','user','pass','note'].forEach(k=>$('zj-vault-'+k).value='');renderVault();};
- $('zj-vault-list').onclick=async e=>{const c=e.target.closest('[data-vault-copy]'),d=e.target.closest('[data-vault-del]');if(c){await navigator.clipboard.writeText(vaultItems[+c.dataset.vaultCopy].pass);notify('Password copied.');}if(d){vaultItems.splice(+d.dataset.vaultDel,1);await persistVault();renderVault();}};
+ $('zj-vault-list').onclick=async e=>{const c=e.target.closest('[data-vault-copy]'),d=e.target.closest('[data-vault-del]');if(c){try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(vaultItems[+c.dataset.vaultCopy].pass);notify('Password copied.');}catch(_){notify('Clipboard permission was blocked.');}}if(d){vaultItems.splice(+d.dataset.vaultDel,1);await persistVault();renderVault();}};
  $('zj-vault-lock-btn').onclick=()=>{vaultKey=null;vaultItems=[];$('zj-vault-content').hidden=true;$('zj-vault-lock').hidden=false;$('zj-vault-master').value='';$('zj-vault-state').textContent='Locked';};
 }
 
@@ -877,6 +877,7 @@ setTimeout(() => {
 
         /* ============ js/calculator.js ============ */
         const PREC = { '+': 1, '-': 1, '*': 2, '/': 2, '%': 2, '^': 3 };
+        const CALC_HISTORY_LIMIT = 100;
 
         function tokenize(src) {
           const out = [];
@@ -911,7 +912,6 @@ setTimeout(() => {
             }
             const unary = (tok.v === '-' || tok.v === '+') && (!prev || (prev.t === 'op' && prev.v !== ')'));
             if (unary) {
-              out.push({ t: 'num', v: 0 });
               stack.push({ t: 'op', v: tok.v, unary: true });
               prev = tok; continue;
             }
@@ -919,7 +919,8 @@ setTimeout(() => {
             while (stack.length) {
               const top = stack[stack.length - 1];
               if (top.v === '(') break;
-              const tp = top.unary ? 4 : PREC[top.v];
+              // Exponentiation binds tighter than unary +/-: -2^2 is -4.
+              const tp = top.unary ? 2.5 : PREC[top.v];
               if (tp > p || (tp === p && tok.v !== '^')) out.push(stack.pop());
               else break;
             }
@@ -957,13 +958,15 @@ setTimeout(() => {
         }
 
         function formatNumber(n) {
-          if (!Number.isFinite(n)) return String(n);
-          if (Number.isInteger(n) && Math.abs(n) < 1e15) return n.toLocaleString();
-          return Number(n.toPrecision(12)).toLocaleString();
+          const value = Number(n);
+          if (!Number.isFinite(value)) return String(n);
+          if (Number.isInteger(value) && Math.abs(value) < 1e15) return value.toLocaleString();
+          return Number(value.toPrecision(12)).toLocaleString();
         }
 
         function calcInput(ch, A, saveFn) {
           // FIX: no dynamic import — playSound, triggerElectricPulse, toast are in scope.
+          if (!Array.isArray(A.calcLog)) A.calcLog = [];
           playSound(800, 0.05, 'sine', 0.02, A.sound);
           triggerElectricPulse(document.querySelector('.calc-grid .calc-btn:hover'));
 
@@ -984,8 +987,8 @@ setTimeout(() => {
               if (!Number.isFinite(result)) throw new Error('Cannot divide by zero');
               A.calcVal = Number(result.toPrecision(12)).toString();
               A.calcLog.unshift({ expr: A.calcHist, result: A.calcVal, ts: Date.now() });
-              if (A.calcLog.length > 50) A.calcLog.pop();
-              saveFn();
+              A.calcLog = A.calcLog.slice(0, CALC_HISTORY_LIMIT);
+              if (typeof saveFn === 'function') saveFn();
               playSound(1200, 0.1, 'triangle', 0.05, A.sound);
             } catch (e) {
               A.calcVal = 'Error';
@@ -1015,6 +1018,7 @@ setTimeout(() => {
 
         function scientificCalc(kind, A, saveFn, radians) {
           // FIX: no dynamic import.
+          if (!Array.isArray(A.calcLog)) A.calcLog = [];
           const x = Number(A.calcVal);
           if (!Number.isFinite(x)) { toast('Enter a valid number first', 'error'); return; }
           const a = radians ? x : x * Math.PI / 180;
@@ -1038,8 +1042,8 @@ setTimeout(() => {
           A.calcHist = `${kind}(${A.calcVal}) =`;
           A.calcVal = Number(y.toPrecision(12)).toString();
           A.calcLog.unshift({ expr: A.calcHist, result: A.calcVal, ts: Date.now() });
-          A.calcLog = A.calcLog.slice(0, 100);
-          saveFn();
+          A.calcLog = A.calcLog.slice(0, CALC_HISTORY_LIMIT);
+          if (typeof saveFn === 'function') saveFn();
           ['calc-val-widget','calc-val-full'].forEach(id => { const e = document.getElementById(id); if (e) e.textContent = formatNumber(A.calcVal); });
           ['calc-hist-widget','calc-hist-full'].forEach(id => { const e = document.getElementById(id); if (e) e.textContent = A.calcHist; });
         }
@@ -5914,7 +5918,8 @@ setTimeout(() => {
 
         function exportCalcHistory() {
           const rows = [['expression', 'result', 'timestamp']];
-          for (const entry of (App.calcLog || [])) {
+          const log = Array.isArray(App.calcLog) ? App.calcLog : [];
+          for (const entry of log) {
             rows.push([entry.expr || '', entry.result || '', new Date(entry.ts || Date.now()).toISOString()]);
           }
           const csv = rows.map((r) => r.map((v) => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\n');
@@ -5924,7 +5929,8 @@ setTimeout(() => {
         function renderCalcLog() {
           const list = document.getElementById('calc-history-list');
           if (!list) return;
-          const log = App.calcLog || [];
+          const log = Array.isArray(App.calcLog) ? App.calcLog : [];
+          if (!Array.isArray(App.calcLog)) App.calcLog = [];
           list.replaceChildren();
           if (log.length === 0) {
             const empty = document.createElement('div');
@@ -5943,13 +5949,18 @@ setTimeout(() => {
         }
 
         function reuseCalc(i) {
-          const entry = (App.calcLog || [])[i];
+          const entry = (Array.isArray(App.calcLog) ? App.calcLog : [])[i];
           if (!entry) return;
           App.calcVal = String(entry.result || '0');
+          App.calcHist = String(entry.expr || '');
           const w = document.getElementById('calc-val-widget');
+          const h = document.getElementById('calc-hist-widget');
           const f = document.getElementById('calc-val-full');
+          const fh = document.getElementById('calc-hist-full');
           if (w) w.textContent = App.calcVal;
+          if (h) h.textContent = App.calcHist;
           if (f) f.textContent = App.calcVal;
+          if (fh) fh.textContent = App.calcHist;
           document.getElementById('calc-history-dialog')?.close();
           toast('Reused result', 'success');
         }
@@ -5963,6 +5974,20 @@ setTimeout(() => {
           if (w) w.textContent = '';
           if (f) f.textContent = '';
           toast('History cleared', 'success');
+        }
+
+        // HTMLDialogElement does not reliably emit the `toggle` event used by
+        // <details>/<popover>. Observe its open attribute so history is
+        // rendered whenever the existing showModal() button opens the dialog.
+        function initCalcHistoryDialog() {
+          const dialog = document.getElementById('calc-history-dialog');
+          if (!dialog || dialog.dataset.historyObserver === '1') return;
+          dialog.dataset.historyObserver = '1';
+          const observer = new MutationObserver(() => {
+            if (dialog.open) renderCalcLog();
+          });
+          observer.observe(dialog, { attributes: true, attributeFilter: ['open'] });
+          if (dialog.open) renderCalcLog();
         }
 
         function zjWrapGeneratePassword() {
@@ -6301,6 +6326,7 @@ setTimeout(() => {
           document.getElementById('calc-history-dialog')?.addEventListener('toggle', (e) => {
             if (e.target?.open) renderCalcLog();
           });
+          initCalcHistoryDialog();
 
           zjInitMagneticElements();
           window.addEventListener('zj:tab-change', zjInitMagneticElements);
