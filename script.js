@@ -158,6 +158,24 @@
   const $ = (id) => document.getElementById(id);
   const setText = (id, value) => { const el = $(id); if (el) el.textContent = String(value); };
   const setWidth = (id, value) => { const el = $(id); if (el) el.style.width = Math.max(0, Math.min(100, Number(value) || 0)) + '%'; };
+  const setStatWidth = (id, value) => {
+    const fill = $(id);
+    if (!fill) return;
+    const width = Math.max(0, Math.min(100, Number(value) || 0));
+    const card = fill.closest('.zj-stat-card');
+    const track = fill.closest('.zj-stat-track');
+    const glow = card ? (getComputedStyle(card).getPropertyValue('--stat-glow').trim() || 'rgba(14,165,233,.45)') : 'rgba(14,165,233,.45)';
+    fill.style.setProperty('display', 'block', 'important');
+    fill.style.setProperty('height', '100%', 'important');
+    fill.style.setProperty('width', width + '%', 'important');
+    fill.style.setProperty('background', 'linear-gradient(90deg, var(--stat-color), var(--stat-end))', 'important');
+    fill.style.setProperty('box-shadow', '0 0 8px ' + glow + ', 0 0 18px ' + glow, 'important');
+    fill.style.setProperty('filter', 'brightness(1.25) saturate(1.3)', 'important');
+    if (track) {
+      track.style.setProperty('border', '1px solid ' + glow, 'important');
+      track.style.setProperty('box-shadow', 'inset 0 0 8px ' + glow + ', 0 0 12px ' + glow, 'important');
+    }
+  };
   const dailyQuotes = [
     'Small steps, repeated daily, create remarkable change.',
     'Your future is shaped by what you do today.',
@@ -243,10 +261,10 @@
     setText('zj-stat-tasks-foot', todos.length ? (todos.length - done) + ' still to do' : 'Add your first task');
     setText('zj-stat-done-foot', pct + '% of your tasks completed');
     setText('zj-stat-habits-foot', habits.length ? 'Habits in your tracker' : 'Start building a routine');
-    setWidth('zj-stat-tasks-bar', todos.length ? 100 : 0);
-    setWidth('zj-stat-done-bar', pct);
-    setWidth('zj-stat-notes-bar', Math.min(100, notes.length * 10));
-    setWidth('zj-stat-habits-bar', Math.min(100, habits.length * 12));
+    setStatWidth('zj-stat-tasks-bar', todos.length ? 100 : 0);
+    setStatWidth('zj-stat-done-bar', pct);
+    setStatWidth('zj-stat-notes-bar', Math.min(100, notes.length * 10));
+    setStatWidth('zj-stat-habits-bar', Math.min(100, habits.length * 12));
     setText('zj-ring-tasks', pct + '%');
     setText('zj-ring-habits', habits.length);
     setText('zj-ring-notes', notes.length);
