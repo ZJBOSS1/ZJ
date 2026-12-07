@@ -2321,3 +2321,22 @@ input[type="range"] { height: 8px; border-radius: 8px; }
   overflow-y: auto;
   min-height: 0;
 }
+
+/* Remove the giant empty box above the input */
+#tab-chatbot .chat-input-area,
+#tab-chatbot .chat-input-container,
+#tab-chatbot .chat-bottom-panel {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 10px 20px 20px 20px !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+}
+
+/* Hide only genuinely empty direct children; retain the composer and controls. */
+#tab-chatbot .chat-input-area > div:not(:has(textarea, input, button, select)) {
+  display: none !important;
+}
