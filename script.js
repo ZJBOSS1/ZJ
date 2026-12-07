@@ -272,7 +272,7 @@
     setText('zj-stat-habits-foot', habits.length ? 'Habits in your tracker' : 'Start building a routine');
     setStatWidth('zj-stat-tasks-bar', todos.length ? 100 : 0);
     setStatWidth('zj-stat-done-bar', pct);
-    setStatWidth('zj-stat-notes-bar', Math.min(100, notes.length));
+    setStatWidth('zj-stat-notes-bar', notes.length ? Math.min(100, notes.length * 5 + 5) : 0);
     setStatWidth('zj-stat-habits-bar', habits.length ? 100 : 0);
     setText('zj-ring-tasks', pct + '%');
     setText('zj-ring-habits', habits.length);
@@ -370,6 +370,23 @@
     dashboard.querySelectorAll('.zj-stat-card').forEach((el, index) => bindCard(el, statTabs[index] || 'dashboard'));
     const ringTabs = ['todo', 'habits', 'notes', 'pomodoro'];
     dashboard.querySelectorAll('.zj-ring-wrap').forEach((el, index) => bindCard(el, ringTabs[index] || 'dashboard'));
+    const bindTitle = (el, tab, label) => {
+      if (!el || el.dataset.dashboardTitleBound === '1') return;
+      el.dataset.dashboardTitleBound = '1'; el.dataset.dashboardTab = tab;
+      el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', 'Open ' + label);
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', () => window.switchTab?.(tab));
+      el.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); window.switchTab?.(tab); }
+      });
+    };
+    dashboard.querySelectorAll('.zj-progress-item').forEach((el, index) => bindTitle(el, ['todo', 'notes', 'habits', 'pomodoro'][index], ['Tasks', 'Notes', 'Habits', 'Focus'][index]));
+    const railPanels = dashboard.querySelectorAll('.zj-dashboard-rail .zj-rail-panel');
+    bindTitle(railPanels[0]?.querySelector('.zj-panel-heading h2'), 'todo', 'Tasks');
+    bindTitle(railPanels[1]?.querySelector('.zj-panel-heading h2'), 'notes', 'Notes');
+    bindTitle(railPanels[2]?.querySelector('.zj-panel-heading h2'), 'notes', 'Notes');
+    bindTitle(dashboard.querySelector('.zj-rail-quote'), 'habits', 'Habits');
     const openDashboardItem = (el) => {
       const tab = el?.dataset.dashboardGo;
       if (!tab) return;
