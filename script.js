@@ -3973,7 +3973,8 @@ setTimeout(() => {
         const ZJ_WEATHER_DEFAULT_CITY = 'Hyderabad';
         const ZJ_WEATHER_CACHE_TTL = 5 * 60 * 1000;
         const ZJ_WEATHER_TIMEOUT = 12000;
-        const ZJ_WEATHER_MAX_CHOICES = 8;
+        const ZJ_WEATHER_MAX_CHOICES = 3;
+        const ZJ_WEATHER_MIN_POPULATION = 500;
 
         const zjWeatherPlaceSelections = { widget: null, full: null };
         const zjWeatherSearchControllers = { widget: null, full: null };
@@ -4219,12 +4220,15 @@ setTimeout(() => {
             name: String(p.name || ''), country_code: String(p.country_code || ''),
             country: String(p.country || ''), admin1: String(p.admin1 || ''),
             timezone: String(p.timezone || ''), population: Number(p.population || 0),
+            feature_code: String(p.feature_code || ''),
           };
         }
 
         function zjWeatherFormatPlace(place) {
           if (!place) return '';
-          return [place.name, place.admin1, place.country_code || place.country].filter(Boolean).join(', ');
+          const country = place.country || place.country_code || '';
+          const region = place.admin1 || '';
+          return [place.name, country ? country + (region ? ' (' + region + ')' : '') : region].filter(Boolean).join(', ');
         }
 
         function zjWeatherParseCoords(query) {
@@ -4237,26 +4241,60 @@ setTimeout(() => {
           return { latitude, longitude };
         }
 
+        function zjWeatherIsUsefulPlace(place) {
+          const name = String(place.name || '').trim();
+          const feature = String(place.feature_code || '').toUpperCase();
+          if (!name || !Number.isFinite(place.latitude) || !Number.isFinite(place.longitude)) return false;
+          // GeoNames subdivision records are often quarters, lines, or other
+          // fragments that are poor default weather choices.
+          if (feature === 'PPLX' || feature === 'PPLQ' || feature === 'PPLW') return false;
+          // Keep populated places with a known population, plus recognized city
+          // and administrative-center records whose population may be omitted.
+          return place.population >= ZJ_WEATHER_MIN_POPULATION || /^(PPLC|PPLA\d?|PPL)$/.test(feature) || !feature;
+        }
+
+        function zjWeatherPlaceRank(place, query) {
+          const q = String(query || '').trim().toLocaleLowerCase();
+          const name = String(place.name || '').trim().toLocaleLowerCase();
+          const exact = name === q ? 2 : name.startsWith(q) ? 1 : 0;
+          const feature = String(place.feature_code || '').toUpperCase();
+          const major = feature === 'PPLC' ? 4 : /^PPLA\d?$/.test(feature) ? 3 : feature === 'PPL' ? 2 : 0;
+          return [exact, major, place.population || 0];
+        }
+
         async function zjWeatherGeocode(query, target) {
           if (zjWeatherSearchControllers[target]) zjWeatherSearchControllers[target].abort();
           const controller = new AbortController();
           zjWeatherSearchControllers[target] = controller;
           const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
-          url.search = new URLSearchParams({ name: query, count: '10', language: 'en', format: 'json' }).toString();
+          url.search = new URLSearchParams({ name: query, count: '5', language: 'en', format: 'json' }).toString();
           const res = await fetch(url.toString(), { signal: controller.signal });
           if (res.status === 429) throw new Error('City search is rate-limited. Please wait a minute and try again.');
           if (!res.ok) throw new Error('City search failed (HTTP ' + res.status + ').');
           const data = await res.json();
           const places = Array.isArray(data.results) ? data.results : [];
+          const normalized = places.map(zjWeatherNormalizePlace);
+          const useful = normalized.filter(zjWeatherIsUsefulPlace);
+          // If a provider returns no records with enough metadata to filter,
+          // retain the original results rather than making a valid search fail.
+          const candidates = useful.length ? useful : normalized;
           const seen = new Set();
+          const coordinateKeys = new Set();
           const out = [];
-          for (const p of places) {
-            const key = (p.name || '') + '|' + (p.admin1 || '') + '|' + (p.country || '');
+          for (const p of candidates) {
+            const key = (p.name || '').toLocaleLowerCase() + '|' + (p.admin1 || '').toLocaleLowerCase() + '|' + (p.country_code || p.country || '').toLocaleLowerCase();
             if (seen.has(key)) continue;
             seen.add(key);
-            out.push(zjWeatherNormalizePlace(p));
+            const coordinateKey = Number(p.latitude).toFixed(4) + '|' + Number(p.longitude).toFixed(4);
+            if (coordinateKeys.has(coordinateKey)) continue;
+            coordinateKeys.add(coordinateKey);
+            out.push(p);
           }
-          out.sort((a, b) => (b.population || 0) - (a.population || 0));
+          out.sort((a, b) => {
+            const ar = zjWeatherPlaceRank(a, query);
+            const br = zjWeatherPlaceRank(b, query);
+            return br[0] - ar[0] || br[1] - ar[1] || br[2] - ar[2];
+          });
           return out.slice(0, ZJ_WEATHER_MAX_CHOICES);
         }
 
@@ -4432,12 +4470,12 @@ setTimeout(() => {
             btn.dataset.action = 'weather-select-city:' + target + ':' + index;
             const wrap = document.createElement('span');
             const name = document.createElement('strong');
-            name.textContent = place.name || 'Unknown';
+            name.textContent = zjWeatherFormatPlace(place) || place.name || 'Unknown';
             const small = document.createElement('small');
-            small.textContent = [place.admin1, place.country].filter(Boolean).join(', ') + (place.timezone ? ' · ' + place.timezone : '');
+            small.textContent = place.timezone ? 'Local time zone: ' + place.timezone : 'Select this location for weather';
             wrap.append(name, small);
             const icon = document.createElement('i');
-            icon.setAttribute('data-lucide', 'arrow-up-right');
+            icon.setAttribute('data-lucide', 'map-pin');
             icon.style.cssText = 'width:14px;height:14px;';
             btn.append(wrap, icon);
             resultsEl.appendChild(btn);
