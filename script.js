@@ -4154,17 +4154,80 @@ setTimeout(() => {
           if (box) box.hidden = true;
         }
 
+        async function zjWeatherNetworkLocation() {
+          const providers = [
+            async () => {
+              const res = await fetch('https://ipwho.is/', { headers: { Accept: 'application/json' } });
+              if (!res.ok) throw new Error('Network location unavailable');
+              const data = await res.json();
+              if (data.success === false || !Number.isFinite(Number(data.latitude)) || !Number.isFinite(Number(data.longitude))) throw new Error('Invalid network location');
+              return {
+                latitude: Number(data.latitude), longitude: Number(data.longitude),
+                name: String(data.city || data.region || 'Your area'),
+                country_code: String(data.country_code || '').toUpperCase(),
+                country: String(data.country || ''), admin1: String(data.region || ''),
+                timezone: String(data.timezone?.id || ''), feature_code: 'PPL', population: 0,
+              };
+            },
+            async () => {
+              const res = await fetch('https://ipapi.co/json/', { headers: { Accept: 'application/json' } });
+              if (!res.ok) throw new Error('Network location unavailable');
+              const data = await res.json();
+              if (!Number.isFinite(Number(data.latitude)) || !Number.isFinite(Number(data.longitude))) throw new Error('Invalid network location');
+              return {
+                latitude: Number(data.latitude), longitude: Number(data.longitude),
+                name: String(data.city || data.region || 'Your area'),
+                country_code: String(data.country_code || '').toUpperCase(),
+                country: String(data.country_name || ''), admin1: String(data.region || ''),
+                timezone: String(data.timezone || ''), feature_code: 'PPL', population: 0,
+              };
+            },
+          ];
+          for (const provider of providers) {
+            try { return await provider(); } catch (_) {}
+          }
+          throw new Error('Approximate network location is unavailable.');
+        }
+
+        function zjWeatherUseLocatedPlace(place, approximate) {
+          const label = zjWeatherFormatPlace(place) || 'Your location';
+          const widgetInput = document.getElementById('weather-widget-input');
+          const fullInput = document.getElementById('weather-full-input');
+          if (widgetInput) widgetInput.value = label;
+          if (fullInput) fullInput.value = label;
+          zjWeatherClearLocationHelp();
+          // Keep precise coordinates in the selected place, never in the search bar.
+          fetchWeather('widget', place);
+          fetchWeather('full', place);
+          toast(approximate ? 'Using approximate location near ' + label : 'Located near ' + label, 'success');
+        }
+
+        async function zjWeatherUseNetworkFallback() {
+          try {
+            const place = await zjWeatherNetworkLocation();
+            zjWeatherUseLocatedPlace(place, true);
+            return true;
+          } catch (error) {
+            const message = error?.message || 'Approximate network location is unavailable.';
+            zjWeatherSetLocationHelp(message + ' Search for your city manually to load weather.');
+            toast(message, 'error');
+            return false;
+          }
+        }
+
         function autoLocate() {
           if (!window.isSecureContext) {
             const message = 'Location access requires HTTPS or localhost. Open the secure website, then press My Location again.';
             zjWeatherSetLocationHelp(message);
-            toast(message, 'error');
+            toast('Browser location is unavailable here. Finding an approximate area…', 'info');
+            zjWeatherUseNetworkFallback();
             return;
           }
           if (!navigator.geolocation) {
             const message = 'This browser does not provide location access. Try a modern browser or search for your city.';
             zjWeatherSetLocationHelp(message);
-            toast(message, 'error');
+            toast('Browser location is unavailable. Finding an approximate area…', 'info');
+            zjWeatherUseNetworkFallback();
             return;
           }
           toast('Finding your area…', 'info');
@@ -4173,25 +4236,17 @@ setTimeout(() => {
               const latitude = Number(pos.coords.latitude);
               const longitude = Number(pos.coords.longitude);
               const place = await zjWeatherReverseGeocode(latitude, longitude);
-              const label = zjWeatherFormatPlace(place) || 'Your location';
-              const widgetInput = document.getElementById('weather-widget-input');
-              const fullInput = document.getElementById('weather-full-input');
-              if (widgetInput) widgetInput.value = label;
-              if (fullInput) fullInput.value = label;
-              zjWeatherClearLocationHelp();
-              // Keep the precise coordinates in the selected place, not in the search bar.
-              fetchWeather('widget', place);
-              fetchWeather('full', place);
-              toast(label === 'Your location' ? 'Located, but the area name was unavailable.' : 'Located near ' + label, 'success');
+              zjWeatherUseLocatedPlace(place, false);
             },
-            (error) => {
+            async (error) => {
               const message = error?.code === 1
                 ? 'Location permission was denied. Allow location access and try again.'
                 : error?.code === 3
                   ? 'Location request timed out. Try again near a window or check device location services.'
                   : 'Unable to determine your location. Check location services and try again.';
               zjWeatherSetLocationHelp(message + ' If no browser prompt appears, open the site permissions and set Location to Allow.');
-              toast(message, 'error');
+              toast('Browser location failed. Finding an approximate area…', 'info');
+              await zjWeatherUseNetworkFallback();
             },
             { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
           );
