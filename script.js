@@ -7338,7 +7338,7 @@ window.ZJ_CITIES=[["Abidjan","CI","Africa/Abidjan"],["Abu Dhabi","AE","Asia/Duba
     if (!world.length) { list.innerHTML = '<div class="zjc-empty"><i data-lucide="globe"></i><p>No world clocks yet</p><small>Search for a city, country or time zone above to add one.</small></div>'; icons(); return; }
     list.innerHTML = sortedWorld().map((c) => {
       const sub = [c.region, c.country || c.cc].filter(Boolean).join(', ');
-      return '<article class="zjc-city" data-id="' + c.id + '" data-tz="' + esc(c.tz) + '"><div class="zjc-city-main"><div class="zjc-city-name">' + (c.pinned ? '<i data-lucide="pin" aria-label="Pinned"></i>' : '') + esc(c.city) + '</div><div class="zjc-city-sub">' + esc(sub) + '</div><div class="zjc-city-tz">' + esc(c.tz.replace(/_/g, ' ')) + ' · <span data-f="off"></span> · <span data-f="rel"></span></div></div>' +
+      return '<article class="zjc-city" data-id="' + esc(c.id) + '" data-tz="' + esc(c.tz) + '"><div class="zjc-city-main"><div class="zjc-city-name">' + (c.pinned ? '<i data-lucide="pin" aria-label="Pinned"></i>' : '') + esc(c.city) + '</div><div class="zjc-city-sub">' + esc(sub) + '</div><div class="zjc-city-tz">' + esc(c.tz.replace(/_/g, ' ')) + ' · <span data-f="off"></span> · <span data-f="rel"></span></div></div>' +
         '<div class="zjc-city-time"><div class="zjc-time" data-f="time">--:--:--</div><div class="zjc-date" data-f="date"></div><div class="zjc-dn" data-f="dn"></div></div>' +
         '<div class="zjc-city-actions"><button type="button" class="btn-icon" data-wact="pin" aria-pressed="' + c.pinned + '" aria-label="' + (c.pinned ? 'Unpin ' : 'Pin ') + esc(c.city) + '"><i data-lucide="pin"></i></button>' +
         '<button type="button" class="btn-icon" data-wact="up" aria-label="Move ' + esc(c.city) + ' up"><i data-lucide="arrow-up"></i></button><button type="button" class="btn-icon" data-wact="down" aria-label="Move ' + esc(c.city) + ' down"><i data-lucide="arrow-down"></i></button>' +
@@ -7833,7 +7833,7 @@ window.ZJ_CITIES=[["Abidjan","CI","Africa/Abidjan"],["Abu Dhabi","AE","Asia/Duba
     const wrap = document.createElement('div'); wrap.className = 'zjcal-detail';
     const ev = eventsOn(key);
     wrap.innerHTML = '<h4 class="zjcal-h">Events</h4>' + (ev.length ? ev.map(rowHtml).join('') : '<div class="zjcal-none">No events on this day.</div>') + notesOn(key).map(noteHtml).join('') +
-      '<div class="zjcal-btns"><button type="button" class="btn btn-primary" data-newev="' + key + '">Add event</button><button type="button" class="btn btn-secondary zj-cal-add" data-date="' + key + '">Add task for this day</button></div>';
+      '<div class="zjcal-btns"><button type="button" class="btn btn-primary" data-newev="' + esc(key) + '">Add event</button><button type="button" class="btn btn-secondary zj-cal-add" data-date="' + esc(key) + '">Add task for this day</button></div>';
     det.appendChild(wrap);
   }
   const rowHtml = (e) => '<button type="button" class="zjcal-ev" data-ev="' + esc(e.id) + '"><span class="zjcal-time">' + esc(fmtT(e.time)) + (e.end ? '–' + esc(fmtT(e.end)) : '') + '</span><span class="zjcal-name">' + esc(e.title) + (e.repeat && e.repeat !== 'none' ? ' <small>(' + esc(e.repeat) + ')</small>' : '') + '</span></button>';
@@ -7848,7 +7848,7 @@ window.ZJ_CITIES=[["Abidjan","CI","Africa/Abidjan"],["Abu Dhabi","AE","Asia/Duba
   function dayBlock(key, withHeader) {
     const d = parse(key); const ev = eventsOn(key), tk = tasksOn(key); const today = key === dkey(new Date());
     return '<section class="zjcal-day' + (today ? ' today' : '') + '" aria-label="' + esc(d.toDateString()) + '">' + (withHeader ? '<h4 class="zjcal-h"><span>' + DOW[d.getDay()] + '</span> ' + d.getDate() + ' ' + d.toLocaleDateString(undefined, { month: 'short' }) + '</h4>' : '') +
-      ((ev.length || tk.length || notesOn(key).length) ? ev.map(rowHtml).join('') + tk.map(taskHtml).join('') + notesOn(key).map(noteHtml).join('') : '<div class="zjcal-none">Nothing scheduled</div>') + '<button type="button" class="zjcal-addmini" data-newev="' + key + '" aria-label="Add event on ' + esc(d.toDateString()) + '">+ Add event</button></section>';
+      ((ev.length || tk.length || notesOn(key).length) ? ev.map(rowHtml).join('') + tk.map(taskHtml).join('') + notesOn(key).map(noteHtml).join('') : '<div class="zjcal-none">Nothing scheduled</div>') + '<button type="button" class="zjcal-addmini" data-newev="' + esc(key) + '" aria-label="Add event on ' + esc(d.toDateString()) + '">+ Add event</button></section>';
   }
   function title() {
     const o = { month: 'long', year: 'numeric' };
