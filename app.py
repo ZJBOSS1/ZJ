@@ -1,3 +1,4 @@
+
 """Flask API and static-file entry point for ZJ OS."""
 from __future__ import annotations
 
@@ -126,7 +127,10 @@ def add_security_headers(response: Response) -> Response:
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     response.headers.setdefault("X-Frame-Options", "DENY")
-    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+
+    # Permissions-Policy is configured centrally in vercel.json.
+    # This avoids conflicting Flask and Vercel permission policies.
+
     response.headers.setdefault("Cross-Origin-Resource-Policy", "same-origin")
     if request.path.startswith("/api/"):
         response.headers.setdefault("Cache-Control", "no-store")
